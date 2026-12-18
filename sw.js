@@ -2,7 +2,16 @@
 const CACHE_NAME = 'chessx-static-v1';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.allSettled(
+          ['./', './manifest.webmanifest', './favicon.svg'].map((asset) => cache.add(asset))
+        )
+      )
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -34,7 +43,11 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('./')))
+        .catch(() =>
+          caches
+            .match(request)
+            .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
+        )
     );
     return;
   }

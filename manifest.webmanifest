@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "ChessX — Chess Game Review",
   "short_name": "ChessX",
   "description": "Private in-browser chess game review powered by Stockfish 19.",
