@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL */
-const CACHE_NAME = 'chessx-static-v2';
+const CACHE_NAME = 'chessx-static-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -54,6 +54,7 @@ self.addEventListener('fetch', (event) => {
 
   const isStaticAsset =
     url.pathname.includes('/assets/') ||
+    url.pathname.includes('/flags/') ||
     url.pathname.includes('/stockfish/') ||
     url.pathname.endsWith('/openings.tsv') ||
     url.pathname.endsWith('/favicon.svg') ||
