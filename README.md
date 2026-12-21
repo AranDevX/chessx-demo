@@ -20,8 +20,9 @@ The engine, PGN parsing and review run locally in your browser tab. A pasted or
 locally opened PGN is not uploaded. When you use online features, the app
 fetches static assets from this site, sends Chess.com profile/archive lookups
 through the read-only `chessx-chesscom-relay.pages.dev` relay, calls Lichess
-APIs directly for Lichess import / Opening Explorer / tablebase, and loads flags
-from `flagcdn.com`. See the private source README for the full request list.
+APIs directly for Lichess import / Opening Explorer / tablebase. Country flags
+are self-hosted under `flags/` (MIT-licensed `flag-icons` v7.2.3). See the
+private source README for the full request list.
 
 ## Licences
 
