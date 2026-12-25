@@ -169,7 +169,6 @@ html[data-style] .app.theme-felt {
 
 /* ---------- Primary surfaces / cards / panels ---------- */
 html[data-style] .card,
-html[data-style] .panel-section,
 html[data-style] .home-fast-track,
 html[data-style] .mode-card,
 html[data-style] .dialog,
@@ -936,13 +935,20 @@ html[data-style] .kh-eco-pill {
   color: var(--sl-accent-bright, var(--sl-accent)) !important;
 }
 
-html[data-style] .kh-platform-tile,
 html[data-style] .kh-gym-tile,
 html[data-style] .kh-famous-chip,
 html[data-style] .kh-habit-face,
-html[data-style] .kh-tier-orbit-card,
-html[data-style] .kh-opening-row {
+html[data-style] .kh-tier-orbit-card {
   background: var(--sl-stat-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-stat-radius, 12px) !important;
+  box-shadow: var(--sl-stat-shadow, none) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-platform-tile,
+html[data-style] .kh-opening-row {
+  background: var(--sl-panel, var(--sl-panel-2)) !important;
   border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
   border-radius: var(--sl-stat-radius, 12px) !important;
   box-shadow: var(--sl-stat-shadow, none) !important;
@@ -1170,4 +1176,549 @@ html[data-style] .ts-preview-board .atlas-mini-board {
 
 html[data-style] .ts-swatch-orb {
   border-color: var(--sl-bg) !important;
+}
+
+/* ==========================================================================
+   Review & Focus Mode Dimension Lock (Zero Button Clipping Across All 14 Themes)
+   Locks chrome padding, border thickness, and line-height inside board
+   workspaces so theme styling never bloats heights or pushes buttons offscreen.
+   ========================================================================== */
+
+html[data-style] .app.view-review .layout,
+html[data-style] .app.is-focus-mode .layout,
+html[data-style] .app.view-review .coach-bubble-card,
+html[data-style] .app.view-review .move-list,
+html[data-style] .app.view-review .guided-bar,
+html[data-style] .app.view-review .player-bar,
+html[data-style] .app.view-review .engine-lines-card,
+html[data-style] .app.is-board-workspace .pz-side-col,
+html[data-style] .app.is-board-workspace .kh-openings-list-card {
+  line-height: 1.42 !important;
+}
+
+html[data-style] .coach-bubble-live .coach-bubble-card {
+  box-sizing: border-box !important;
+  height: var(--coach-panel-height, 140px) !important;
+  min-height: var(--coach-panel-height, 140px) !important;
+  max-height: var(--coach-panel-height, 140px) !important;
+  padding: 9px 12px !important;
+  border-width: 1px !important;
+  border-bottom-width: 2px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html[data-style] .coach-bubble-live .coach-verdict-text {
+  font-size: 13.5px !important;
+  line-height: 1.24 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+html[data-style] .coach-bubble-live .coach-bubble-body {
+  font-size: 12.8px !important;
+  line-height: 1.38 !important;
+}
+
+html[data-style] .app.view-review .card,
+html[data-style] .app.is-focus-mode .card {
+  padding: 12px 14px !important;
+  border-width: 1px !important;
+  border-bottom-width: 2px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app.view-review .guided-bar,
+html[data-style] .app.is-focus-mode .guided-bar {
+  padding: 6px 8px !important;
+  border-width: 1px !important;
+  border-bottom-width: 2px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app.view-review .guided-next-btn,
+html[data-style] .app.is-focus-mode .guided-next-btn {
+  padding: 9px 14px !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  border-width: 1px !important;
+  border-bottom-width: 2px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app.view-review .player-bar,
+html[data-style] .app.is-focus-mode .player-bar {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 4px 10px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app.view-review .panel-tabs,
+html[data-style] .app.is-focus-mode .panel-tabs {
+  padding: 4px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app.view-review .panel-tabs button,
+html[data-style] .app.is-focus-mode .panel-tabs button {
+  padding: 6px 10px !important;
+  font-size: 13px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .depth-select select,
+html[data-style] .app-sidebar-select-wrap select {
+  padding: 4px 8px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app.view-review .btn-primary,
+html[data-style] .app.view-review .review-analysis-card .btn-primary,
+html[data-style] .app.view-review .scorecard-start-btn,
+html[data-style] .app.is-focus-mode .btn-primary,
+html[data-style] .app.is-focus-mode .scorecard-start-btn {
+  padding: 9px 16px !important;
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Comprehensive 15-Theme WCAG AA Semantic Contrast Fixes
+   ========================================================================== */
+
+/* Bright neo-brutalist stat cards (04a/04b/04c): always dark ink inside */
+html[data-style='04a'] .kh-gym-tile,
+html[data-style='04a'] .kh-gym-tile *,
+html[data-style='04a'] .kh-famous-chip,
+html[data-style='04a'] .kh-habit-face,
+html[data-style='04a'] .kh-habit-face *,
+html[data-style='04a'] .kh-tier-orbit-card,
+html[data-style='04a'] .kh-tier-orbit-card * {
+  color: #111111 !important;
+}
+
+html[data-style='04b'] .kh-gym-tile,
+html[data-style='04b'] .kh-gym-tile *,
+html[data-style='04b'] .kh-famous-chip,
+html[data-style='04b'] .kh-habit-face,
+html[data-style='04b'] .kh-habit-face *,
+html[data-style='04b'] .kh-tier-orbit-card,
+html[data-style='04b'] .kh-tier-orbit-card * {
+  color: #191919 !important;
+}
+
+html[data-style='04c'] .kh-gym-tile,
+html[data-style='04c'] .kh-gym-tile *,
+html[data-style='04c'] .kh-famous-chip,
+html[data-style='04c'] .kh-habit-face,
+html[data-style='04c'] .kh-habit-face *,
+html[data-style='04c'] .kh-tier-orbit-card,
+html[data-style='04c'] .kh-tier-orbit-card * {
+  color: #1a1a1a !important;
+}
+
+html[data-style='04a'] .kh-habit-check-badge,
+html[data-style='04b'] .kh-habit-check-badge,
+html[data-style='04c'] .kh-habit-check-badge,
+html[data-style='04a'] .kh-habit-check-badge *,
+html[data-style='04b'] .kh-habit-check-badge *,
+html[data-style='04c'] .kh-habit-check-badge * {
+  color: #ffffff !important;
+}
+
+/* Coach Bubble & Picker (all 14 themes + 05 white speech bubble) */
+html[data-style] .coach-bubble-card::before {
+  border-right-color: var(--sl-speech-bg, var(--sl-card-bg, var(--sl-panel))) !important;
+}
+
+html[data-style] .coach-bubble-card .coach-verdict-text,
+html[data-style] .coach-bubble-card .coach-verdict-text .figurine-san,
+html[data-style] .coach-bubble-card .coach-verdict-text .figurine-icon,
+html[data-style] .coach-bubble-card .coach-bubble-body,
+html[data-style] .coach-bubble-card .scorecard-narrative {
+  color: var(--sl-speech-text, var(--sl-text)) !important;
+}
+
+html[data-style] .coach-bubble-live .coach-bubble-detail {
+  padding-bottom: 4px !important;
+}
+
+html[data-style] .coach-bubble-card .coach-role-pill {
+  background: var(--sl-badge-bg, var(--sl-panel-2)) !important;
+  color: var(--sl-speech-text, var(--sl-text)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .coach-bubble-card .coach-explain-btn,
+html[data-style] .coach-bubble-card .coach-mini-btn {
+  background: var(--sl-btn2-bg, var(--sl-panel-2)) !important;
+  color: var(--sl-btn2-text, var(--sl-text)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style='05'] .coach-bubble-card .coach-role-pill {
+  background: #e5e5e5 !important;
+  color: #141414 !important;
+  border-color: #bdbdbd !important;
+}
+
+html[data-style='05'] .coach-bubble-card .coach-explain-btn,
+html[data-style='05'] .coach-bubble-card .coach-mini-btn {
+  background: #e5e5e5 !important;
+  color: #141414 !important;
+  border-color: #a3a3a3 !important;
+}
+
+html[data-style] .coach-picker-popover {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .coach-picker-option {
+  background: var(--sl-panel-2) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .coach-picker-title,
+html[data-style] .coach-picker-tagline {
+  color: var(--sl-muted) !important;
+}
+
+/* Eval Graph (all 14 themes) */
+html[data-style] .coach-eval-graph {
+  background: var(--sl-card-bg, var(--sl-panel)) !important;
+  border: 1px solid var(--sl-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .eval-graph-title,
+html[data-style] .eval-graph-readout {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .eval-graph-readout strong {
+  color: var(--sl-text) !important;
+}
+
+/* Moves List, Ticker & Variations */
+html[data-style] .move-button,
+html[data-style] .move-ticker-item,
+html[data-style] .variation-move {
+  color: var(--sl-text);
+}
+
+html[data-style] .move-button.active,
+html[data-style] .move-ticker-item.is-active,
+html[data-style] .variation-move.active {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .move-ticker-item.is-active::after {
+  background: var(--sl-accent) !important;
+}
+
+/* Light-mode WCAG AA move tones & pill badges (excludes solid board/coach circles) */
+html[data-style-mode='light'] .move-tone-brilliant { color: #0e7490 !important; }
+html[data-style-mode='light'] .move-tone-great     { color: #1d4ed8 !important; }
+html[data-style-mode='light'] .move-tone-tricky    { color: #6d28d9 !important; }
+html[data-style-mode='light'] .move-tone-best      { color: #15803d !important; }
+html[data-style-mode='light'] .move-tone-excellent { color: #166534 !important; }
+html[data-style-mode='light'] .move-tone-good      { color: #3f6212 !important; }
+html[data-style-mode='light'] .move-tone-inaccuracy{ color: #92400e !important; }
+html[data-style-mode='light'] .move-tone-mistake   { color: #c2410c !important; }
+html[data-style-mode='light'] .move-tone-miss      { color: #be123c !important; }
+html[data-style-mode='light'] .move-tone-blunder   { color: #b91c1c !important; }
+
+html[data-style-mode='light'] .badge-brilliant:not(.coach-badge):not(.board-move-badge)  { background: #cffafe !important; color: #155e75 !important; border: 1px solid #0e7490 !important; }
+html[data-style-mode='light'] .badge-great:not(.coach-badge):not(.board-move-badge)      { background: #dbeafe !important; color: #1e40af !important; border: 1px solid #1d4ed8 !important; }
+html[data-style-mode='light'] .badge-tricky:not(.coach-badge):not(.board-move-badge)     { background: #ede9fe !important; color: #5b21b6 !important; border: 1px solid #6d28d9 !important; }
+html[data-style-mode='light'] .badge-best:not(.coach-badge):not(.board-move-badge)       { background: #15803d !important; color: #ffffff !important; border: 1px solid #14532d !important; }
+html[data-style-mode='light'] .badge-excellent:not(.coach-badge):not(.board-move-badge)  { background: #dcfce7 !important; color: #166534 !important; border: 1px solid #15803d !important; }
+html[data-style-mode='light'] .badge-good:not(.coach-badge):not(.board-move-badge)       { background: #ecfccb !important; color: #3f6212 !important; border: 1px solid #4d7c0f !important; }
+html[data-style-mode='light'] .badge-inaccuracy:not(.coach-badge):not(.board-move-badge) { background: #fef3c7 !important; color: #92400e !important; border: 1px solid #b45309 !important; }
+html[data-style-mode='light'] .badge-mistake:not(.coach-badge):not(.board-move-badge)    { background: #ffedd5 !important; color: #9a3412 !important; border: 1px solid #c2410c !important; }
+html[data-style-mode='light'] .badge-miss:not(.coach-badge):not(.board-move-badge)       { background: #ffe4e6 !important; color: #9f1239 !important; border: 1px solid #be123c !important; }
+html[data-style-mode='light'] .badge-blunder:not(.coach-badge):not(.board-move-badge)    { background: #fee2e2 !important; color: #991b1b !important; border: 1px solid #b91c1c !important; }
+
+/* Review Tab / Scorecard / Brief / Practice Chips */
+html[data-style] .review-brief {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .review-brief h3 {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .review-brief-evidence {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .review-brief-evidence strong {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .review-brief-evidence span {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .practice-chip {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .practice-chip-best {
+  color: var(--good, #15803d) !important;
+}
+
+html[data-style-mode='light'] .practice-chip-best {
+  color: #15803d !important;
+}
+
+html[data-style] .practice-chip-tag {
+  background: var(--sl-panel-2) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .scorecard-highlights {
+  background: var(--sl-bg-soft) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .scorecard-footer {
+  background: var(--sl-panel) !important;
+}
+
+html[data-style] .scorecard-pill.is-white {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.28) !important;
+}
+
+html[data-style] .scorecard-pill.is-black {
+  background: #19211b !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Guided Bar, Sidebar Tools, Scan Entry, Live SF & Captured Pieces */
+html[data-style] .guided-action {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .guided-action.is-toggled,
+html[data-style] .guided-action.is-auto.is-playing {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-accent-bright, var(--sl-text)) !important;
+}
+
+html[data-style-mode='light'] .guided-action.is-toggled,
+html[data-style-mode='light'] .guided-action.is-auto.is-playing {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .side-nav-engine,
+html[data-style] .app-sidebar-engine {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  border-radius: var(--sl-stat-radius, 8px) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .app-sidebar-tool.is-active,
+html[data-style] .app-sidebar-tool.is-primary-action {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .app-sidebar-select-wrap {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .app-sidebar-select-wrap select,
+html[data-style] .app-sidebar-select-wrap select option {
+  background: var(--sl-panel) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .scan-entry-btn {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .scan-entry-hint {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .live-sf-btn {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .live-sf-btn.active {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .player-captured {
+  background: rgba(203, 213, 225, 0.34) !important;
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+html[data-style-mode='light'] .player-captured {
+  background: rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-style] .side-filter {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .side-filter button {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .side-filter button.active {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+html[data-style] .puzzle-side-info {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-side-info h3,
+html[data-style] .puzzle-side-info p,
+html[data-style] .puzzle-next-level span {
+  color: var(--sl-text) !important;
+}
+
+/* Puzzles, Openings, Chess Gym & Home READY Pill */
+html[data-style] .puzzle-mode-tabs button {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-mode-tabs button.is-active {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+html[data-style] .puzzle-mode-tabs button small {
+  background: var(--sl-panel) !important;
+  color: var(--sl-text) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .puzzle-theme-browser {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-hud-stat {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .puzzle-hud-label {
+  color: var(--sl-muted) !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+}
+
+html[data-style] .puzzle-hud-sub {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .puzzle-hud-best {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style-mode='light'] .puzzle-hud-best {
+  color: #92400e !important;
+}
+
+html[data-style] .puzzle-badge {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style-mode='light'] .puzzle-badge.is-rating {
+  background: #fef3c7 !important;
+  border-color: #b45309 !important;
+  color: #92400e !important;
+}
+
+html[data-style-mode='light'] .puzzle-badge.is-live,
+html[data-style-mode='light'] .puzzle-elo-delta.is-up,
+html[data-style-mode='light'] .puzzle-result-strip .is-up,
+html[data-style-mode='light'] .kh-returning-today-pill {
+  background: #dcfce7 !important;
+  border-color: #15803d !important;
+  color: #14532d !important;
+}
+
+html[data-style-mode='light'] .puzzle-badge.is-personal {
+  background: #ffedd5 !important;
+  border-color: #c2410c !important;
+  color: #9a3412 !important;
+}
+
+html[data-style-mode='light'] .puzzle-elo-delta.is-down,
+html[data-style-mode='light'] .puzzle-result-strip .is-down {
+  background: #fee2e2 !important;
+  border-color: #b91c1c !important;
+  color: #991b1b !important;
+}
+
+html[data-style] .atlas-move-chip {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .atlas-move-chip.is-active {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+html[data-style] .atlas-source-tab {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .atlas-source-tab.is-active {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
 }

@@ -56,7 +56,7 @@ html[data-style='06'] {
   --sl-label-tracking: 0.14em;
   --sl-label-size: 12px;
   --sl-label-weight: 500;
-  --sl-label-color: #33517a;
+  --sl-label-color: #8aaad1;
   --sl-body-lh: 1.6;
 
   /* Shared transition spec */
@@ -137,7 +137,7 @@ html[data-style='06'] {
   --sl-input-radius: 14px;
   --sl-input-padding: 12px 16px;
   --sl-input-shadow: none;
-  --sl-placeholder: #33517a;
+  --sl-placeholder: #7c9cc4;
   --sl-input-focus-border: rgba(255, 255, 255, 0.40);
   --sl-input-focus-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
 
@@ -232,9 +232,9 @@ html[data-style='06'] .home-modes-head h2 {
   letter-spacing: -0.01em;
 }
 
-html[data-style='06'] .btn-primary,
+html[data-style='06'] .app:not(.view-review):not(.is-focus-mode) .btn-primary,
 html[data-style='06'] .cx-btn-brass,
-html[data-style='06'] .scorecard-start-btn {
+html[data-style='06'] .app:not(.view-review):not(.is-focus-mode) .scorecard-start-btn {
   padding: 14px 28px;
   font-size: 16px;
   font-weight: 500;
@@ -249,7 +249,7 @@ html[data-style='06'] .scorecard-start-btn:focus-visible {
   outline-offset: 2px;
 }
 
-html[data-style='06'] .card,
+html[data-style='06'] .app:not(.view-review):not(.is-focus-mode) .card,
 html[data-style='06'] .mode-card,
 html[data-style='06'] .principle-card {
   padding: 24px;

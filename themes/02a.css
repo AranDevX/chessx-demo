@@ -51,9 +51,9 @@ html[data-style='02a'] {
   --sl-stat-bg: #18191b;
   --sl-stat-border: 1px solid #2e3033;
   --sl-stat-radius: 0px;
-  --sl-btn-bg: #e03c28;
-  --sl-btn-text: #eaeaea;
-  --sl-btn-border: 1px solid #e03c28;
+  --sl-btn-bg: #c82d1a;
+  --sl-btn-text: #ffffff;
+  --sl-btn-border: 1px solid #c82d1a;
   --sl-btn-radius: 0px;
   --sl-btn-font: 'IBM Plex Mono', ui-monospace, monospace;
   --sl-btn-weight: 600;

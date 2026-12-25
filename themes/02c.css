@@ -84,7 +84,6 @@ html[data-style='02c'] {
 }
 
 html[data-style='02c'] .stat-value,
-html[data-style='02c'] .scorecard-pill,
 html[data-style='02c'] .puzzle-stat-value {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   color: #d99b26;

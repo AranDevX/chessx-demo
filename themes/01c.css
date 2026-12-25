@@ -93,7 +93,6 @@ html[data-style='01c'] .cx-band-head h2 {
 
 html[data-style='01c'] .stat-value,
 html[data-style='01c'] .puzzle-stat-value,
-html[data-style='01c'] .scorecard-pill,
 html[data-style='01c'] .scorecard-highlight-top strong {
   font-family: 'Instrument Serif', Georgia, serif;
   font-size: clamp(28px, 3vw, 40px);
