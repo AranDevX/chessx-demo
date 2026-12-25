@@ -1,0 +1,95 @@
+/* 02A — Swiss Terminal (Anti-Slop Industrial Telemetry) */
+html[data-style='02a'] {
+  color-scheme: dark;
+  --sl-bg: #121212;
+  --sl-bg-soft: #161616;
+  --sl-panel: #151515;
+  --sl-panel-2: #1c1d1f;
+  --sl-border: #2e3033;
+  --sl-text: #eaeaea;
+  --sl-muted: #93979c;
+  --sl-accent: #e03c28;
+  --sl-accent-bright: #e03c28;
+  --sl-accent-soft: rgba(224, 60, 40, 0.14);
+  --sl-accent-strong: #c2301e;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #e03c28;
+  --bad: #e03c28;
+  --warn: #c49b33;
+  --good: #7b9e6b;
+  --radius: 0px;
+  --square-light: #d6d4cf;
+  --square-dark: #45484d;
+
+  --sl-font-display: 'IBM Plex Mono', ui-monospace, monospace;
+  --sl-font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --sl-font-label: 'IBM Plex Mono', ui-monospace, monospace;
+  --sl-display-weight: 700;
+  --sl-display-tracking: -0.02em;
+  --sl-display-transform: uppercase;
+  --sl-label-tracking: 0.14em;
+  --sl-canvas-bg: #121212;
+  --sl-nav-bg: #121212;
+  --sl-nav-border: 1px solid #2e3033;
+  --sl-sidenav-bg: #121212;
+  --sl-sidenav-border: 1px solid #2e3033;
+  --sl-card-bg: #141414;
+  --sl-card-border: 1px solid #2e3033;
+  --sl-card-radius: 0px;
+  --sl-panel-radius: 0px;
+  --sl-card-shadow: none;
+  --sl-card-hover-border: #eaeaea;
+  --sl-stat-bg: #18191b;
+  --sl-stat-border: 1px solid #2e3033;
+  --sl-stat-radius: 0px;
+  --sl-btn-bg: #e03c28;
+  --sl-btn-text: #eaeaea;
+  --sl-btn-border: 1px solid #e03c28;
+  --sl-btn-radius: 0px;
+  --sl-btn-font: 'IBM Plex Mono', ui-monospace, monospace;
+  --sl-btn-weight: 600;
+  --sl-btn-tracking: 0.1em;
+  --sl-btn-transform: uppercase;
+  --sl-btn-hover-bg: #eaeaea;
+  --sl-btn-hover-text: #121212;
+  --sl-btn-hover-border: #eaeaea;
+  --sl-btn2-bg: #141414;
+  --sl-btn2-text: #eaeaea;
+  --sl-btn2-border: 1px solid #2e3033;
+  --sl-btn2-radius: 0px;
+  --sl-input-bg: #0e0e0e;
+  --sl-input-border: 1px solid #2e3033;
+  --sl-input-radius: 0px;
+  --sl-progress-h: 10px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: #1c1d1f;
+  --sl-progress-border: 1px solid #2e3033;
+  --sl-progress-fill: repeating-linear-gradient(90deg, #e03c28 0 10px, transparent 10px 13px);
+  --sl-pill-radius: 0px;
+  --sl-badge-bg: #1c1d1f;
+  --sl-badge-border: 1px solid #2e3033;
+  --sl-badge-text: #eaeaea;
+  --sl-wordmark-color: #eaeaea;
+  --sl-nav-active-bg: #e03c28;
+  --sl-nav-active-color: #eaeaea;
+  --sl-nav-active-border: #e03c28;
+}
+
+html[data-style='02a'] * {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+html[data-style='02a'] .topbar-wordmark::before {
+  content: '■ ';
+  color: #e03c28;
+}

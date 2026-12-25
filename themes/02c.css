@@ -1,0 +1,91 @@
+/* 02C — Radar Graphite (Crosshair Telemetry) */
+html[data-style='02c'] {
+  color-scheme: dark;
+  --sl-bg: #16181a;
+  --sl-bg-soft: #121416;
+  --sl-panel: #1b1e21;
+  --sl-panel-2: #22262a;
+  --sl-border: #2b3036;
+  --sl-text: #b8c0c8;
+  --sl-muted: #7f8892;
+  --sl-accent: #d99b26;
+  --sl-accent-bright: #e6b34d;
+  --sl-accent-soft: rgba(217, 155, 38, 0.14);
+  --sl-accent-strong: #c0871c;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #b84a39;
+  --bad: #cf6b3d;
+  --warn: #d99b26;
+  --good: #6f9e7a;
+  --radius: 2px;
+  --square-light: #cfd4d9;
+  --square-dark: #3d4650;
+
+  --sl-font-display: 'JetBrains Mono', ui-monospace, monospace;
+  --sl-font-body: 'Archivo', system-ui, sans-serif;
+  --sl-font-label: 'JetBrains Mono', ui-monospace, monospace;
+  --sl-display-weight: 600;
+  --sl-display-tracking: 0.02em;
+  --sl-label-tracking: 0.14em;
+  --sl-canvas-bg:
+    linear-gradient(rgba(184, 192, 200, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 192, 200, 0.032) 1px, transparent 1px),
+    #16181a;
+  --sl-canvas-bg-size: 48px 48px;
+  --sl-nav-bg: rgba(22, 24, 26, 0.94);
+  --sl-nav-border: 1px solid #2b3036;
+  --sl-sidenav-bg: #141618;
+  --sl-sidenav-border: 1px solid #2b3036;
+  --sl-card-bg: rgba(27, 30, 33, 0.92);
+  --sl-card-border: 1px solid #2b3036;
+  --sl-card-radius: 2px;
+  --sl-panel-radius: 2px;
+  --sl-card-hover-border: #d99b26;
+  --sl-corner-ornament-opacity: 0.5;
+  --sl-stat-bg: #15171a;
+  --sl-stat-border: 1px solid #2b3036;
+  --sl-stat-radius: 2px;
+  --sl-btn-bg: #22262a;
+  --sl-btn-text: #d99b26;
+  --sl-btn-border: 1px solid #d99b26;
+  --sl-btn-radius: 2px;
+  --sl-btn-font: 'JetBrains Mono', ui-monospace, monospace;
+  --sl-btn-weight: 600;
+  --sl-btn-tracking: 0.08em;
+  --sl-btn-transform: uppercase;
+  --sl-btn-hover-bg: #d99b26;
+  --sl-btn-hover-text: #16181a;
+  --sl-btn2-bg: #1d2024;
+  --sl-btn2-text: #b8c0c8;
+  --sl-btn2-border: 1px solid #2b3036;
+  --sl-btn2-radius: 2px;
+  --sl-input-bg: #121416;
+  --sl-input-border: 1px solid #2b3036;
+  --sl-input-radius: 2px;
+  --sl-progress-h: 8px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: repeating-linear-gradient(90deg, #2b3036 0 2px, transparent 2px 10px);
+  --sl-progress-border: 1px solid #2b3036;
+  --sl-progress-fill: repeating-linear-gradient(90deg, #d99b26 0 3px, transparent 3px 6px);
+  --sl-pill-radius: 2px;
+  --sl-badge-bg: rgba(217, 155, 38, 0.1);
+  --sl-badge-border: 1px solid rgba(217, 155, 38, 0.45);
+  --sl-badge-text: #d99b26;
+  --sl-wordmark-color: #d99b26;
+}
+
+html[data-style='02c'] .stat-value,
+html[data-style='02c'] .scorecard-pill,
+html[data-style='02c'] .puzzle-stat-value {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: #d99b26;
+}

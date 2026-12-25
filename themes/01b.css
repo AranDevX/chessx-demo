@@ -1,0 +1,98 @@
+/* 01B — Parlor Emerald (Neo-Classical Grandmaster) */
+html[data-style='01b'] {
+  color-scheme: dark;
+  --sl-bg: #11221b;
+  --sl-bg-soft: #0d1b15;
+  --sl-panel: #182e25;
+  --sl-panel-2: #284035;
+  --sl-border: rgba(212, 180, 131, 0.34);
+  --sl-text: #efebe2;
+  --sl-muted: #b7c2b6;
+  --sl-accent: #d4b483;
+  --sl-accent-bright: #e6cca2;
+  --sl-accent-soft: rgba(212, 180, 131, 0.14);
+  --sl-accent-strong: #efebe2;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #8f2d2d;
+  --bad: #c06a45;
+  --warn: #d4b483;
+  --good: #6fae87;
+  --radius: 4px;
+  --square-light: #e6dec8;
+  --square-dark: #355846;
+
+  --sl-font-display: 'Playfair Display', Georgia, serif;
+  --sl-font-body: 'Source Sans 3', system-ui, sans-serif;
+  --sl-font-label: 'Source Sans 3', system-ui, sans-serif;
+  --sl-display-weight: 700;
+  --sl-display-style: normal;
+  --sl-display-tracking: 0.005em;
+  --sl-label-tracking: 0.12em;
+  --sl-canvas-bg: radial-gradient(980px 560px at 18% 0%, rgba(40, 64, 53, 0.85), transparent 65%), #11221b;
+  --sl-nav-bg: rgba(17, 34, 27, 0.96);
+  --sl-nav-border: 1px solid rgba(212, 180, 131, 0.36);
+  --sl-sidenav-bg: #14271f;
+  --sl-sidenav-border: 1px solid rgba(212, 180, 131, 0.28);
+  --sl-card-bg: #193026;
+  --sl-card-border: 1px solid rgba(212, 180, 131, 0.34);
+  --sl-card-radius: 3px;
+  --sl-panel-radius: 3px;
+  --sl-card-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  --sl-card-hover-border: #d4b483;
+  --sl-stat-bg: transparent;
+  --sl-stat-border: none;
+  --sl-stat-border-bottom: 1px solid rgba(212, 180, 131, 0.36);
+  --sl-stat-radius: 0px;
+  --sl-corner-ornament-opacity: 0.65;
+  --sl-btn-bg: #efebe2;
+  --sl-btn-text: #11221b;
+  --sl-btn-border: 1px solid #efebe2;
+  --sl-btn-radius: 0px;
+  --sl-btn-font: 'Source Sans 3', system-ui, sans-serif;
+  --sl-btn-weight: 700;
+  --sl-btn-tracking: 0.08em;
+  --sl-btn-transform: uppercase;
+  --sl-btn-hover-bg: #d4b483;
+  --sl-btn-hover-text: #11221b;
+  --sl-btn-hover-border: #d4b483;
+  --sl-btn2-bg: #284035;
+  --sl-btn2-text: #efebe2;
+  --sl-btn2-border: 1px solid rgba(212, 180, 131, 0.4);
+  --sl-btn2-radius: 0px;
+  --sl-input-bg: #0f1d17;
+  --sl-input-border: 1px solid rgba(212, 180, 131, 0.34);
+  --sl-input-radius: 2px;
+  --sl-progress-h: 3px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: #284035;
+  --sl-progress-fill: #d4b483;
+  --sl-pill-radius: 2px;
+  --sl-badge-bg: #284035;
+  --sl-badge-border: 1px solid rgba(212, 180, 131, 0.42);
+  --sl-badge-text: #efebe2;
+  --sl-wordmark-color: #d4b483;
+}
+
+html[data-style='01b'] h1 em,
+html[data-style='01b'] h2 em,
+html[data-style='01b'] .cx-brass-text,
+html[data-style='01b'] .topbar-wordmark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+html[data-style='01b'] .scorecard-count-row,
+html[data-style='01b'] .scorecard-matrix-row,
+html[data-style='01b'] .move-row {
+  border-bottom: 1px solid rgba(212, 180, 131, 0.22);
+}

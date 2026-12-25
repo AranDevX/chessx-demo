@@ -1,0 +1,103 @@
+/* 04C — Tactical Zine (Dark Gamified Neo-Brutalist) */
+html[data-style='04c'] {
+  color-scheme: dark;
+  --sl-bg: #1a1a1a;
+  --sl-bg-soft: #141414;
+  --sl-panel: #1f1f1f;
+  --sl-panel-2: #262626;
+  --sl-border: #f2efe9;
+  --sl-text: #f2efe9;
+  --sl-muted: #bdb8ad;
+  --sl-accent: #d8ff3e;
+  --sl-accent-bright: #d8ff3e;
+  --sl-accent-soft: rgba(216, 255, 62, 0.16);
+  --sl-accent-strong: #c4ec28;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: #f2efe9;
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #ff3b30;
+  --bad: #ff3b30;
+  --warn: #d8ff3e;
+  --good: #d8ff3e;
+  --radius: 0px;
+  --square-light: #e7e3d8;
+  --square-dark: #44473e;
+
+  --sl-font-display: 'Unbounded', system-ui, sans-serif;
+  --sl-font-body: 'DM Mono', ui-monospace, monospace;
+  --sl-font-label: 'DM Mono', ui-monospace, monospace;
+  --sl-display-weight: 700;
+  --sl-display-tracking: -0.02em;
+  --sl-display-transform: uppercase;
+  --sl-label-tracking: 0.1em;
+  --sl-canvas-bg: #1a1a1a;
+  --sl-nav-bg: #1a1a1a;
+  --sl-nav-border: 2px solid #f2efe9;
+  --sl-sidenav-bg: #161616;
+  --sl-sidenav-border: 2px solid #f2efe9;
+  --sl-card-bg: #1f1f1f;
+  --sl-card-border: 2px solid #f2efe9;
+  --sl-card-radius: 0px;
+  --sl-panel-radius: 0px;
+  --sl-card-shadow: 4px 4px 0 #f2efe9;
+  --sl-card-hover-transform: translate(-1px, -1px);
+  --sl-card-hover-shadow: 6px 6px 0 #d8ff3e;
+  --sl-card-hover-border: #d8ff3e;
+  --sl-stat-bg: #d8ff3e;
+  --sl-stat-border: 2px solid #f2efe9;
+  --sl-stat-radius: 0px;
+  --sl-stat-shadow: 3px 3px 0 #f2efe9;
+  --sl-btn-bg: #d8ff3e;
+  --sl-btn-text: #1a1a1a;
+  --sl-btn-border: 2px solid #f2efe9;
+  --sl-btn-radius: 0px;
+  --sl-btn-shadow: 4px 4px 0 #f2efe9;
+  --sl-btn-font: 'Unbounded', system-ui, sans-serif;
+  --sl-btn-weight: 700;
+  --sl-btn-transform: uppercase;
+  --sl-btn-hover-bg: #f2efe9;
+  --sl-btn-hover-text: #1a1a1a;
+  --sl-btn-active-transform: translate(3px, 3px);
+  --sl-btn-active-shadow: 1px 1px 0 #f2efe9;
+  --sl-btn-active-bb: 2px;
+  --sl-btn2-bg: #1a1a1a;
+  --sl-btn2-text: #f2efe9;
+  --sl-btn2-border: 2px solid #f2efe9;
+  --sl-btn2-radius: 0px;
+  --sl-input-bg: #141414;
+  --sl-input-border: 2px solid #f2efe9;
+  --sl-input-radius: 0px;
+  --sl-progress-h: 12px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: #141414;
+  --sl-progress-border: 2px solid #f2efe9;
+  --sl-progress-fill: #ff3b30;
+  --sl-progress-fill-radius: 0px;
+  --sl-pill-radius: 0px;
+  --sl-badge-bg: #d8ff3e;
+  --sl-badge-border: 2px solid #f2efe9;
+  --sl-badge-text: #1a1a1a;
+  --sl-wordmark-color: #d8ff3e;
+  --sl-nav-active-bg: #d8ff3e;
+  --sl-nav-active-color: #1a1a1a;
+  --sl-nav-active-border: #f2efe9;
+}
+
+html[data-style='04c'] .puzzle-stat,
+html[data-style='04c'] .puzzle-stat *,
+html[data-style='04c'] .scorecard-highlight-item,
+html[data-style='04c'] .scorecard-highlight-item strong {
+  color: #1a1a1a;
+}
+
+html[data-style='04c'] .board {
+  border: 2px solid #f2efe9;
+  box-shadow: 5px 5px 0 #d8ff3e;
+}

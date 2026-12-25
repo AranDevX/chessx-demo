@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL */
-const CACHE_NAME = 'chessx-static-v5';
+const CACHE_NAME = 'chessx-static-v7';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -48,6 +48,21 @@ self.addEventListener('fetch', (event) => {
             .match(request)
             .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
         )
+    );
+    return;
+  }
+
+  if (url.pathname.includes('/themes/')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }

@@ -1,0 +1,87 @@
+/* 03C — Sandstone & Walnut (Warm Nordic Minimalist) */
+html[data-style='03c'] {
+  color-scheme: light;
+  --sl-bg: #f1ebe1;
+  --sl-bg-soft: #e8e0d3;
+  --sl-panel: #f5f0e7;
+  --sl-panel-2: #dcd2c3;
+  --sl-border: #d0c4b2;
+  --sl-text: #2b2118;
+  --sl-muted: #6e5f51;
+  --sl-accent: #b8862d;
+  --sl-accent-bright: #986d1f;
+  --sl-accent-soft: rgba(184, 134, 45, 0.14);
+  --sl-accent-strong: #2b2118;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #9e3828;
+  --bad: #a8542e;
+  --warn: #b8862d;
+  --good: #51704d;
+  --radius: 6px;
+  --square-light: #f0e8da;
+  --square-dark: #8e7458;
+
+  --sl-font-display: 'Syne', system-ui, sans-serif;
+  --sl-font-body: 'Satoshi', 'Inter', system-ui, sans-serif;
+  --sl-font-label: 'Satoshi', 'Inter', system-ui, sans-serif;
+  --sl-display-weight: 700;
+  --sl-display-tracking: -0.025em;
+  --sl-label-tracking: 0.14em;
+  --sl-canvas-bg: #f1ebe1;
+  --sl-nav-bg: rgba(241, 235, 225, 0.96);
+  --sl-nav-border: 1px solid #d0c4b2;
+  --sl-sidenav-bg: #ece4d8;
+  --sl-sidenav-border: 1px solid #d0c4b2;
+  --sl-card-bg: transparent;
+  --sl-card-border: none;
+  --sl-card-border-bottom: 1px solid #c9bba6;
+  --sl-card-radius: 0px;
+  --sl-panel-radius: 4px;
+  --sl-card-shadow: none;
+  --sl-card-hover-bg: rgba(43, 33, 24, 0.03);
+  --sl-card-hover-border: #b8862d;
+  --sl-stat-bg: #e7dfd2;
+  --sl-stat-border: none;
+  --sl-stat-border-bottom: 2px solid #b8862d;
+  --sl-stat-radius: 2px;
+  --sl-btn-bg: #2b2118;
+  --sl-btn-text: #f1ebe1;
+  --sl-btn-border: 1px solid #2b2118;
+  --sl-btn-radius: 4px;
+  --sl-btn-font: 'Syne', system-ui, sans-serif;
+  --sl-btn-weight: 600;
+  --sl-btn-hover-bg: #b8862d;
+  --sl-btn-hover-border: #b8862d;
+  --sl-btn-hover-text: #2b2118;
+  --sl-btn2-bg: transparent;
+  --sl-btn2-text: #2b2118;
+  --sl-btn2-border: 1px solid #2b2118;
+  --sl-btn2-radius: 4px;
+  --sl-input-bg: #f7f3ec;
+  --sl-input-border: 1px solid #c7b9a4;
+  --sl-input-radius: 4px;
+  --sl-progress-h: 4px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: #dcd2c3;
+  --sl-progress-fill: #b8862d;
+  --sl-pill-radius: 4px;
+  --sl-badge-bg: #dcd2c3;
+  --sl-badge-border: 1px solid transparent;
+  --sl-badge-text: #2b2118;
+  --sl-wordmark-color: #2b2118;
+}
+
+html[data-style='03c'] .dialog,
+html[data-style='03c'] .coach-bubble-card {
+  background: #f7f3ec;
+  border: 1px solid #d0c4b2;
+}

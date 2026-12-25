@@ -1,0 +1,106 @@
+/* 01A — Obsidian & Brass (Neo-Classical Grandmaster) */
+html[data-style='01a'] {
+  color-scheme: dark;
+  --sl-bg: #0b0e14;
+  --sl-bg-soft: #10141c;
+  --sl-panel: #12161f;
+  --sl-panel-2: #171c26;
+  --sl-border: rgba(196, 154, 69, 0.34);
+  --sl-text: #f3efe9;
+  --sl-muted: #b0a89b;
+  --sl-accent: #c49a45;
+  --sl-accent-bright: #dfc07c;
+  --sl-accent-soft: rgba(196, 154, 69, 0.14);
+  --sl-accent-strong: #d8b263;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #7d1818;
+  --bad: #a84232;
+  --warn: #c49a45;
+  --good: #5a8f6f;
+  --radius: 2px;
+  --square-light: #e5dcc9;
+  --square-dark: #4f5750;
+
+  --sl-font-display: 'Cormorant Garamond', Georgia, serif;
+  --sl-font-body: 'Inter', system-ui, sans-serif;
+  --sl-font-label: 'Inter', system-ui, sans-serif;
+  --sl-display-weight: 600;
+  --sl-display-tracking: 0.03em;
+  --sl-label-tracking: 0.16em;
+  --sl-canvas-bg: radial-gradient(900px 520px at 50% -10%, rgba(196, 154, 69, 0.06), transparent 65%), #0b0e14;
+  --sl-nav-bg: rgba(11, 14, 20, 0.96);
+  --sl-nav-border: 1px solid rgba(196, 154, 69, 0.36);
+  --sl-sidenav-bg: #0e1118;
+  --sl-sidenav-border: 1px solid rgba(196, 154, 69, 0.28);
+  --sl-card-bg: #11151d;
+  --sl-card-border: 1px solid rgba(196, 154, 69, 0.34);
+  --sl-card-radius: 2px;
+  --sl-panel-radius: 2px;
+  --sl-card-shadow: inset 0 0 0 3px #0b0e14, inset 0 0 0 4px rgba(196, 154, 69, 0.16);
+  --sl-card-hover-border: rgba(196, 154, 69, 0.68);
+  --sl-stat-bg: #0d1016;
+  --sl-stat-border: 1px solid rgba(196, 154, 69, 0.24);
+  --sl-stat-radius: 2px;
+  --sl-corner-ornament-opacity: 0.85;
+  --sl-btn-bg: transparent;
+  --sl-btn-text: #dfc07c;
+  --sl-btn-border: 1px solid #c49a45;
+  --sl-btn-radius: 0px;
+  --sl-btn-tracking: 0.12em;
+  --sl-btn-transform: uppercase;
+  --sl-btn-weight: 500;
+  --sl-btn-hover-bg: #c49a45;
+  --sl-btn-hover-text: #0b0e14;
+  --sl-btn2-bg: transparent;
+  --sl-btn2-border: 1px solid rgba(243, 239, 233, 0.2);
+  --sl-btn2-radius: 0px;
+  --sl-input-bg: #0d1016;
+  --sl-input-border: 1px solid rgba(196, 154, 69, 0.3);
+  --sl-input-radius: 0px;
+  --sl-progress-h: 2px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: rgba(196, 154, 69, 0.16);
+  --sl-progress-fill: #c49a45;
+  --sl-pill-radius: 2px;
+  --sl-badge-bg: rgba(196, 154, 69, 0.1);
+  --sl-badge-border: 1px solid rgba(196, 154, 69, 0.38);
+  --sl-badge-text: #dfc07c;
+  --sl-wordmark-color: #f3efe9;
+}
+
+html[data-style='01a'] h1,
+html[data-style='01a'] h2,
+html[data-style='01a'] .topbar-wordmark {
+  letter-spacing: 0.04em;
+}
+
+html[data-style='01a'] .home-hero h1,
+html[data-style='01a'] .cx-band-head h2 {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.06;
+  font-weight: 600;
+}
+
+html[data-style='01a'] .label-blunder,
+html[data-style='01a'] .badge-blunder,
+html[data-style='01a'] .tag-bad,
+html[data-style='01a'] .verdict-miss {
+  background: #7d1818;
+  color: #f3efe9;
+  border: 1px solid rgba(243, 239, 233, 0.2);
+}
+
+html[data-style='01a'] .btn-danger {
+  background: #7d1818;
+  border-color: #9c2424;
+  color: #f3efe9;
+}

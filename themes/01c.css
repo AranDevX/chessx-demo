@@ -1,0 +1,124 @@
+/* 01C — Archive Parchment (Light Mode Editorial Print Ledger) */
+html[data-style='01c'] {
+  color-scheme: light;
+  --sl-bg: #f4efe6;
+  --sl-bg-soft: #ede6d9;
+  --sl-panel: #f4efe6;
+  --sl-panel-2: #e8e0d2;
+  --sl-border: #1b1917;
+  --sl-text: #1b1917;
+  --sl-muted: #5a554e;
+  --sl-accent: #9e2a2b;
+  --sl-accent-bright: #9e2a2b;
+  --sl-accent-soft: rgba(158, 42, 43, 0.1);
+  --sl-accent-strong: #1b1917;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: rgba(27, 25, 23, 0.24);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #9e2a2b;
+  --bad: #9e2a2b;
+  --warn: #8c6239;
+  --good: #2d5a40;
+  --radius: 0px;
+  --square-light: #efe8da;
+  --square-dark: #8c7b65;
+
+  --sl-font-display: 'Instrument Serif', Georgia, serif;
+  --sl-font-body: 'DM Sans', system-ui, sans-serif;
+  --sl-font-label: 'DM Sans', system-ui, sans-serif;
+  --sl-display-weight: 400;
+  --sl-display-tracking: -0.01em;
+  --sl-label-tracking: 0.12em;
+  --sl-canvas-bg: repeating-linear-gradient(0deg, rgba(27, 25, 23, 0.015) 0 1px, transparent 1px 28px), #f4efe6;
+  --sl-nav-bg: rgba(244, 239, 230, 0.96);
+  --sl-nav-border: 1px solid #1b1917;
+  --sl-sidenav-bg: #efe9de;
+  --sl-sidenav-border: 1px solid rgba(27, 25, 23, 0.35);
+  --sl-card-bg: transparent;
+  --sl-card-border: none;
+  --sl-card-border-bottom: 1px solid #1b1917;
+  --sl-card-radius: 0px;
+  --sl-panel-radius: 0px;
+  --sl-card-shadow: none;
+  --sl-card-hover-bg: rgba(27, 25, 23, 0.025);
+  --sl-card-hover-border: #1b1917;
+  --sl-stat-bg: transparent;
+  --sl-stat-border: none;
+  --sl-stat-border-bottom: 1px solid rgba(27, 25, 23, 0.45);
+  --sl-stat-radius: 0px;
+  --sl-btn-bg: #1b1917;
+  --sl-btn-text: #f4efe6;
+  --sl-btn-border: 1px solid #1b1917;
+  --sl-btn-radius: 0px;
+  --sl-btn-font: 'DM Sans', system-ui, sans-serif;
+  --sl-btn-weight: 600;
+  --sl-btn-tracking: 0.06em;
+  --sl-btn-transform: uppercase;
+  --sl-btn-hover-bg: #9e2a2b;
+  --sl-btn-hover-border: #9e2a2b;
+  --sl-btn-hover-text: #f4efe6;
+  --sl-btn2-bg: transparent;
+  --sl-btn2-text: #1b1917;
+  --sl-btn2-border: 1px solid #1b1917;
+  --sl-btn2-radius: 0px;
+  --sl-input-bg: #faf7f1;
+  --sl-input-border: 1px solid #1b1917;
+  --sl-input-radius: 0px;
+  --sl-progress-h: 2px;
+  --sl-progress-radius: 0px;
+  --sl-progress-track: rgba(27, 25, 23, 0.16);
+  --sl-progress-fill: #9e2a2b;
+  --sl-pill-radius: 0px;
+  --sl-badge-bg: transparent;
+  --sl-badge-border: 1px solid rgba(27, 25, 23, 0.45);
+  --sl-badge-text: #1b1917;
+  --sl-wordmark-color: #1b1917;
+  --sl-nav-active-bg: #1b1917;
+  --sl-nav-active-color: #f4efe6;
+  --sl-nav-active-border: #1b1917;
+}
+
+html[data-style='01c'] .home-hero h1,
+html[data-style='01c'] .cx-band-head h2 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.0;
+}
+
+html[data-style='01c'] .stat-value,
+html[data-style='01c'] .puzzle-stat-value,
+html[data-style='01c'] .scorecard-pill,
+html[data-style='01c'] .scorecard-highlight-top strong {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  color: #1b1917;
+  line-height: 1;
+}
+
+html[data-style='01c'] .eyebrow::before,
+html[data-style='01c'] .cx-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #9e2a2b;
+  margin-right: 6px;
+}
+
+html[data-style='01c'] .dialog,
+html[data-style='01c'] .coach-bubble-card {
+  background: #faf6ee;
+  border: 1px solid #1b1917;
+}
+
+html[data-style='01c'] .board {
+  border: 1px solid #1b1917;
+}

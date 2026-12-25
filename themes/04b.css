@@ -1,0 +1,104 @@
+/* 04B — Retro Risograph (Gamified Neo-Brutalist) */
+html[data-style='04b'] {
+  color-scheme: light;
+  --sl-bg: #f5f2eb;
+  --sl-bg-soft: #eae5da;
+  --sl-panel: #fbf9f4;
+  --sl-panel-2: #e3eceb;
+  --sl-border: #191919;
+  --sl-text: #191919;
+  --sl-muted: #4b4a45;
+  --sl-accent: #ff5a4e;
+  --sl-accent-bright: #d94136;
+  --sl-accent-soft: rgba(255, 90, 78, 0.16);
+  --sl-accent-strong: #e0463b;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: #191919;
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #ff5a4e;
+  --bad: #ff5a4e;
+  --warn: #e0a526;
+  --good: #0e7c7b;
+  --radius: 10px;
+  --square-light: #f4eee1;
+  --square-dark: #0e7c7b;
+
+  --sl-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sl-font-body: 'Work Sans', system-ui, sans-serif;
+  --sl-font-label: 'Work Sans', system-ui, sans-serif;
+  --sl-display-weight: 800;
+  --sl-display-tracking: -0.025em;
+  --sl-label-tracking: 0.08em;
+  --sl-label-weight: 700;
+  --sl-canvas-bg:
+    radial-gradient(640px 420px at 90% 8%, rgba(14, 124, 123, 0.08), transparent 65%),
+    radial-gradient(540px 360px at 5% 90%, rgba(255, 90, 78, 0.08), transparent 65%),
+    #f5f2eb;
+  --sl-nav-bg: #fbf9f4;
+  --sl-nav-border: 2.5px solid #191919;
+  --sl-sidenav-bg: #f0ece2;
+  --sl-sidenav-border: 2.5px solid #191919;
+  --sl-card-bg: #fbf9f4;
+  --sl-card-border: 2.5px solid #191919;
+  --sl-card-radius: 12px;
+  --sl-panel-radius: 14px;
+  --sl-card-shadow: 4px 4px 0 #0e7c7b;
+  --sl-card-hover-transform: translate(-1px, -1px);
+  --sl-card-hover-shadow: 6px 6px 0 #0e7c7b;
+  --sl-card-hover-border: #191919;
+  --sl-stat-bg: #ff5a4e;
+  --sl-stat-border: 2.5px solid #191919;
+  --sl-stat-radius: 10px;
+  --sl-stat-shadow: 3px 3px 0 #191919;
+  --sl-btn-bg: #ff5a4e;
+  --sl-btn-text: #191919;
+  --sl-btn-border: 2.5px solid #191919;
+  --sl-btn-radius: 10px;
+  --sl-btn-shadow: 4px 4px 0 #191919;
+  --sl-btn-font: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sl-btn-weight: 800;
+  --sl-btn-hover-bg: #0e7c7b;
+  --sl-btn-hover-text: #f5f2eb;
+  --sl-btn-active-transform: translate(3px, 3px);
+  --sl-btn-active-shadow: 1px 1px 0 #191919;
+  --sl-btn-active-bb: 2.5px;
+  --sl-btn2-bg: #e3eceb;
+  --sl-btn2-text: #191919;
+  --sl-btn2-border: 2.5px solid #191919;
+  --sl-btn2-radius: 10px;
+  --sl-btn2-shadow: 3px 3px 0 #191919;
+  --sl-input-bg: #ffffff;
+  --sl-input-border: 2.5px solid #191919;
+  --sl-input-radius: 10px;
+  --sl-progress-h: 12px;
+  --sl-progress-radius: 8px;
+  --sl-progress-track: #eae5da;
+  --sl-progress-border: 2px solid #191919;
+  --sl-progress-fill: #ff5a4e;
+  --sl-pill-radius: 999px;
+  --sl-badge-bg: #0e7c7b;
+  --sl-badge-border: 2px solid #191919;
+  --sl-badge-text: #f5f2eb;
+  --sl-wordmark-color: #191919;
+  --sl-nav-active-bg: #ff5a4e;
+  --sl-nav-active-color: #191919;
+  --sl-nav-active-border: #191919;
+}
+
+html[data-style='04b'] .stat-value,
+html[data-style='04b'] .puzzle-stat,
+html[data-style='04b'] .scorecard-highlight-item {
+  color: #191919;
+}
+
+html[data-style='04b'] .board {
+  border: 2.5px solid #191919;
+  box-shadow: 5px 5px 0 #0e7c7b;
+}

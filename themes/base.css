@@ -1,0 +1,1173 @@
+/*
+ * Style Lab semantic token bridge.
+ *
+ * Maps every real ChessX Web surface — topbar, sidebar, home hub, War-Room
+ * landing (`.cx-landing`), cards, buttons, inputs, progress bars, coach bubbles,
+ * dialogs, and training views — onto per-theme `--sl-*` custom properties so
+ * each standalone stylesheet under `style-lab/themes/<id>.css` transforms
+ * typography, hierarchy, borders, radii, shadow physics, button mechanics,
+ * progress meters, and canvas lighting genuinely rather than just swapping hexes.
+ */
+
+/* Default backdrop layer (hidden unless a theme opts in, e.g. 06 Optics at Night). */
+.sl-optics-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.sl-optics-bg::before,
+.sl-optics-bg::after,
+.sl-optics-orb {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+html[data-style] .app,
+html[data-style] .app-main {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-style] body {
+  font-family: var(--sl-font-body, 'Inter', system-ui, sans-serif);
+  background: var(--sl-canvas-bg, var(--bg));
+  background-attachment: var(--sl-canvas-attachment, scroll);
+  background-size: var(--sl-canvas-bg-size, auto);
+  color: var(--text);
+  overflow-x: clip;
+  line-height: var(--sl-body-lh, 1.5);
+  transition:
+    background-color 280ms ease,
+    color 220ms ease;
+}
+
+/* ---------- Typography hierarchy ---------- */
+html[data-style] h1,
+html[data-style] h2,
+html[data-style] h3,
+html[data-style] .topbar-wordmark,
+html[data-style] .side-nav-brand-title,
+html[data-style] .hero-title,
+html[data-style] .home-hero h1,
+html[data-style] .home-fast-copy h2,
+html[data-style] .home-modes-head h2,
+html[data-style] .cx-band-head h2,
+html[data-style] .coach-select-head h1,
+html[data-style] .feature-slide-copy h2,
+html[data-style] .feature-slide-copy h3 {
+  font-family: var(--sl-font-display, var(--sl-font-body, 'Inter', system-ui, sans-serif));
+  font-weight: var(--sl-display-weight, 700);
+  letter-spacing: var(--sl-display-tracking, -0.015em);
+  font-style: var(--sl-display-style, normal);
+  text-transform: var(--sl-display-transform, none);
+  color: var(--text);
+}
+
+html[data-style] .eyebrow,
+html[data-style] .kicker,
+html[data-style] .cx-kicker,
+html[data-style] .side-nav-label,
+html[data-style] .scorecard-row-label,
+html[data-style] .stat-label,
+html[data-style] .metric-label,
+html[data-style] .mode-tag,
+html[data-style] .puzzle-stat-label {
+  font-family: var(--sl-font-label, var(--sl-font-display, var(--sl-font-body)));
+  letter-spacing: var(--sl-label-tracking, 0.08em);
+  text-transform: var(--sl-label-transform, uppercase);
+  font-size: var(--sl-label-size, 11px);
+  font-weight: var(--sl-label-weight, 600);
+  color: var(--sl-label-color, var(--muted));
+}
+
+html[data-style] .player-rating,
+html[data-style] .player-clock,
+html[data-style] .eval-bar-label,
+html[data-style] .eval-chip,
+html[data-style] .pv-score,
+html[data-style] .scorecard-pill,
+html[data-style] .scorecard-count,
+html[data-style] .puzzle-stat-value,
+html[data-style] .stat-value,
+html[data-style] .cx-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wordmark override (removes hardcoded blue gradient text from ChessX default). */
+html[data-style] .topbar-wordmark {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--sl-wordmark-color, var(--text));
+}
+
+/* ---------- Navigation shell ---------- */
+html[data-style] .app-topbar,
+html[data-style] .app.theme-felt .app-topbar,
+html[data-style] .mobile-nav-bar,
+html[data-style] .app.theme-felt .mobile-nav-bar {
+  background: var(--sl-nav-bg, var(--panel));
+  border-bottom: var(--sl-nav-border, 1px solid var(--border));
+  backdrop-filter: var(--sl-nav-blur, none);
+  -webkit-backdrop-filter: var(--sl-nav-blur, none);
+  box-shadow: var(--sl-nav-shadow, none);
+  min-height: var(--sl-nav-height, var(--topbar-h, 54px));
+  transition: var(--sl-transition, background 180ms ease, border-color 180ms ease);
+}
+
+html[data-style] .side-nav,
+html[data-style] .app.theme-felt .side-nav {
+  background: var(--sl-sidenav-bg, var(--panel));
+  border-right: var(--sl-sidenav-border, 1px solid var(--border));
+  backdrop-filter: var(--sl-nav-blur, none);
+  -webkit-backdrop-filter: var(--sl-nav-blur, none);
+}
+
+html[data-style] .mobile-bottom-nav {
+  background: var(--sl-nav-bg, var(--panel));
+  border-top: var(--sl-nav-border, 1px solid var(--border));
+  backdrop-filter: var(--sl-nav-blur, none);
+  -webkit-backdrop-filter: var(--sl-nav-blur, none);
+}
+
+html[data-style] .topbar-nav-link {
+  border-radius: var(--sl-pill-radius, 999px);
+  color: var(--sl-nav-link-color, var(--muted));
+  border: var(--sl-nav-link-border, 1px solid transparent);
+  font-family: var(--sl-font-body);
+  transition: var(--sl-transition, background 160ms ease, color 160ms ease, border-color 160ms ease);
+}
+
+html[data-style] .topbar-nav-link:hover {
+  color: var(--sl-nav-link-hover, var(--text));
+  background: var(--sl-nav-link-hover-bg, var(--panel-2));
+}
+
+html[data-style] .topbar-nav-link.is-active {
+  color: var(--sl-nav-active-color, var(--accent));
+  background: var(--sl-nav-active-bg, var(--accent-soft));
+  border-color: var(--sl-nav-active-border, var(--accent));
+}
+
+/* Override green-felt backdrop inside Style Lab so every style expresses its own ground. */
+html[data-style] .app.theme-felt {
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --muted: var(--sl-muted);
+  --text: var(--sl-text);
+  background: transparent;
+}
+
+/* ---------- Primary surfaces / cards / panels ---------- */
+html[data-style] .card,
+html[data-style] .panel-section,
+html[data-style] .home-fast-track,
+html[data-style] .mode-card,
+html[data-style] .dialog,
+html[data-style] .coach-bubble-card,
+html[data-style] .training-card,
+html[data-style] .scorecard,
+html[data-style] .review-analysis-card,
+html[data-style] .continue-card,
+html[data-style] .principle-card,
+html[data-style] .puzzle-card,
+html[data-style] .puzzle-hud,
+html[data-style] .puzzle-panel,
+html[data-style] .drill-card,
+html[data-style] .drill-stage,
+html[data-style] .player-bar,
+html[data-style] .guided-bar,
+html[data-style] .peek-slide-card,
+html[data-style] .coach-select-card,
+html[data-style] .cx-band,
+html[data-style] .cx-bento-card,
+html[data-style] .cx-step-card,
+html[data-style] .cx-tier-card,
+html[data-style] .cx-faq-item,
+html[data-style] .cx-compare-wrap,
+html[data-style] .cx-quick-card,
+html[data-style] .cx-sample-card,
+html[data-style] .cx-footer {
+  background: var(--sl-card-bg, var(--panel));
+  border: var(--sl-card-border, 1px solid var(--border));
+  border-bottom: var(--sl-card-border-bottom, var(--sl-card-border, 1px solid var(--border)));
+  border-radius: var(--sl-card-radius, var(--radius));
+  box-shadow: var(--sl-card-shadow, none);
+  backdrop-filter: var(--sl-card-blur, none);
+  -webkit-backdrop-filter: var(--sl-card-blur, none);
+  color: var(--text);
+  transition: var(--sl-transition, background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease);
+}
+
+html[data-style] .card:hover,
+html[data-style] .mode-card:hover,
+html[data-style] .principle-card:hover,
+html[data-style] .cx-bento-card:hover,
+html[data-style] .cx-step-card:hover,
+html[data-style] .cx-tier-card:hover {
+  background: var(--sl-card-hover-bg, var(--sl-card-bg, var(--panel)));
+  border-color: var(--sl-card-hover-border, var(--border));
+  box-shadow: var(--sl-card-hover-shadow, var(--sl-card-shadow, none));
+  transform: var(--sl-card-hover-transform, none);
+}
+
+html[data-style] .cx-band {
+  padding: var(--sl-band-padding, clamp(20px, 3.2vw, 36px));
+  border-radius: var(--sl-panel-radius, var(--sl-card-radius, 20px));
+}
+
+html[data-style] .cx-band::before,
+html[data-style] .cx-band::after {
+  opacity: var(--sl-corner-ornament-opacity, 0);
+  border-color: var(--accent);
+}
+
+html[data-style] .coach-bubble-card {
+  background: var(--sl-speech-bg, var(--sl-card-bg, var(--panel)));
+  color: var(--sl-speech-text, var(--text));
+  border: var(--sl-speech-border, var(--sl-card-border, 1px solid var(--border)));
+  border-bottom: var(--sl-speech-border-bottom, var(--sl-card-border-bottom, var(--sl-card-border, 1px solid var(--border))));
+}
+
+html[data-style] .coach-bubble-card .muted,
+html[data-style] .coach-bubble-card p,
+html[data-style] .coach-bubble-card h3,
+html[data-style] .coach-bubble-card strong,
+html[data-style] .coach-bubble-name {
+  color: var(--sl-speech-text, var(--text));
+}
+
+/* ---------- Secondary / stat tiles ---------- */
+html[data-style] .scorecard-highlight-item,
+html[data-style] .puzzle-stat,
+html[data-style] .cx-stat,
+html[data-style] .eval-chip,
+html[data-style] .side-nav-engine,
+html[data-style] .panel-tabs {
+  background: var(--sl-stat-bg, var(--panel-2));
+  border: var(--sl-stat-border, 1px solid var(--border));
+  border-bottom: var(--sl-stat-border-bottom, var(--sl-stat-border, 1px solid var(--border)));
+  border-radius: var(--sl-stat-radius, var(--sl-card-radius, 10px));
+  box-shadow: var(--sl-stat-shadow, none);
+  backdrop-filter: var(--sl-stat-blur, none);
+  -webkit-backdrop-filter: var(--sl-stat-blur, none);
+}
+
+/* ---------- Buttons ---------- */
+html[data-style] .btn-primary,
+html[data-style] .cx-btn-brass,
+html[data-style] .cx-btn-primary,
+html[data-style] .scorecard-start-btn {
+  background: var(--sl-btn-bg, var(--accent));
+  color: var(--sl-btn-text, #fff);
+  border: var(--sl-btn-border, 1px solid var(--accent));
+  border-bottom: var(--sl-btn-border-bottom, var(--sl-btn-border, 1px solid var(--accent)));
+  border-radius: var(--sl-btn-radius, 10px);
+  box-shadow: var(--sl-btn-shadow, none);
+  font-family: var(--sl-btn-font, var(--sl-font-body));
+  font-weight: var(--sl-btn-weight, 600);
+  letter-spacing: var(--sl-btn-tracking, 0.01em);
+  text-transform: var(--sl-btn-transform, none);
+  transition: var(--sl-transition, background 150ms ease, transform 120ms ease, box-shadow 150ms ease, border-color 150ms ease);
+}
+
+html[data-style] .btn-primary:hover:not(:disabled),
+html[data-style] .cx-btn-brass:hover:not(:disabled),
+html[data-style] .cx-btn-primary:hover:not(:disabled),
+html[data-style] .scorecard-start-btn:hover:not(:disabled) {
+  background: var(--sl-btn-hover-bg, var(--accent-strong));
+  color: var(--sl-btn-hover-text, var(--sl-btn-text, #fff));
+  border-color: var(--sl-btn-hover-border, var(--accent-strong));
+  box-shadow: var(--sl-btn-hover-shadow, var(--sl-btn-shadow, none));
+  transform: var(--sl-btn-hover-transform, none);
+  opacity: var(--sl-btn-hover-opacity, 1);
+}
+
+html[data-style] .btn-primary:active:not(:disabled),
+html[data-style] .cx-btn-brass:active:not(:disabled),
+html[data-style] .scorecard-start-btn:active:not(:disabled) {
+  transform: var(--sl-btn-active-transform, translateY(1px));
+  box-shadow: var(--sl-btn-active-shadow, none);
+  border-bottom-width: var(--sl-btn-active-bb, 1px);
+}
+
+html[data-style] .btn-secondary,
+html[data-style] .cx-btn-ghost,
+html[data-style] .btn-ghost,
+html[data-style] .mobile-nav-menu-btn,
+html[data-style] .topbar-menu-btn,
+html[data-style] .nav-buttons button,
+html[data-style] .panel-tabs button {
+  background: var(--sl-btn2-bg, var(--panel-2));
+  color: var(--sl-btn2-text, var(--text));
+  border: var(--sl-btn2-border, 1px solid var(--border));
+  border-bottom: var(--sl-btn2-border-bottom, var(--sl-btn2-border, 1px solid var(--border)));
+  border-radius: var(--sl-btn2-radius, var(--sl-btn-radius, 10px));
+  box-shadow: var(--sl-btn2-shadow, none);
+  transition: var(--sl-transition, background 150ms ease, transform 120ms ease, border-color 150ms ease);
+}
+
+html[data-style] .btn-secondary:hover:not(:disabled),
+html[data-style] .cx-btn-ghost:hover:not(:disabled),
+html[data-style] .nav-buttons button:hover:not(:disabled) {
+  background: var(--sl-btn2-hover-bg, var(--panel));
+  border-color: var(--sl-card-hover-border, var(--accent));
+}
+
+html[data-style] .btn-secondary:active:not(:disabled),
+html[data-style] .nav-buttons button:active:not(:disabled) {
+  transform: var(--sl-btn-active-transform, translateY(1px));
+}
+
+html[data-style] .panel-tabs button.active,
+html[data-style] .panel-tabs button[aria-selected='true'] {
+  background: var(--sl-btn-bg, var(--accent));
+  color: var(--sl-btn-text, #fff);
+  border-color: var(--accent);
+}
+
+html[data-style] .btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  border-radius: var(--sl-btn-radius, 10px);
+  color: var(--sl-danger-text, #fff);
+}
+
+/* ---------- Inputs & selects ---------- */
+html[data-style] input[type='text'],
+html[data-style] input[type='search'],
+html[data-style] input[type='url'],
+html[data-style] textarea,
+html[data-style] select,
+html[data-style] .home-username-form input,
+html[data-style] .depth-select select,
+html[data-style] .online-row input,
+html[data-style] .online-row select,
+html[data-style] .archive-select select {
+  background: var(--sl-input-bg, var(--bg-soft));
+  color: var(--text);
+  border: var(--sl-input-border, 1px solid var(--border));
+  border-radius: var(--sl-input-radius, 10px);
+  box-shadow: var(--sl-input-shadow, none);
+  padding: var(--sl-input-padding, 10px 14px);
+  transition: var(--sl-transition, border-color 150ms ease, box-shadow 150ms ease);
+}
+
+html[data-style] input::placeholder,
+html[data-style] textarea::placeholder {
+  color: var(--sl-placeholder, var(--muted));
+}
+
+html[data-style] input:focus,
+html[data-style] textarea:focus,
+html[data-style] select:focus,
+html[data-style] .home-username-form input:focus {
+  outline: none;
+  border-color: var(--sl-input-focus-border, var(--accent));
+  box-shadow: var(--sl-input-focus-shadow, 0 0 0 2px var(--accent-soft));
+}
+
+/* ---------- Progress bars ---------- */
+html[data-style] .progress-bar,
+html[data-style] .puzzle-progress-track,
+html[data-style] .principle-bar-track,
+html[data-style] .scan-progress-track {
+  height: var(--sl-progress-h, 8px);
+  border-radius: var(--sl-progress-radius, 999px);
+  background: var(--sl-progress-track, var(--panel-2));
+  border: var(--sl-progress-border, none);
+  overflow: hidden;
+}
+
+html[data-style] .progress-bar span,
+html[data-style] .puzzle-progress-fill,
+html[data-style] .principle-bar-fill,
+html[data-style] .scan-progress-fill {
+  background: var(--sl-progress-fill, var(--accent));
+  border-radius: var(--sl-progress-fill-radius, var(--sl-progress-radius, 999px));
+}
+
+/* ---------- Badges, chips & focus ---------- */
+html[data-style] .opening-chip,
+html[data-style] .engine-pill,
+html[data-style] .tag,
+html[data-style] .live-depth-pill,
+html[data-style] .home-badge,
+html[data-style] .status-pill {
+  border-radius: var(--sl-pill-radius, 999px);
+  border: var(--sl-badge-border, 1px solid var(--border));
+  background: var(--sl-badge-bg, var(--panel-2));
+  color: var(--sl-badge-text, var(--text));
+}
+
+html[data-style] :focus-visible {
+  outline: 2px solid var(--sl-focus-color, var(--accent));
+  outline-offset: 2px;
+}
+
+/* ---------- War-Room landing variable bridge (prevents dark slabs on light themes!) ---------- */
+html[data-style] .cx-landing {
+  --cx-ink: var(--bg);
+  --cx-obsidian: var(--bg-soft);
+  --cx-slate: var(--panel);
+  --cx-slate-2: var(--panel-2);
+  --cx-slate-3: var(--panel-2);
+  --cx-brass: var(--accent);
+  --cx-brass-light: var(--sl-accent-bright, var(--accent));
+  --cx-brass-deep: var(--accent-strong);
+  --cx-amber: var(--accent);
+  --cx-parchment: var(--text);
+  --cx-parchment-dim: var(--muted);
+  --cx-text: var(--text);
+  --cx-muted: var(--muted);
+  --cx-line: var(--border);
+  --cx-line-soft: var(--border);
+  --cx-serif: var(--sl-font-display);
+  --cx-mono: var(--sl-font-label, var(--sl-font-body));
+  color: var(--text);
+}
+
+html[data-style] .cx-landing h2,
+html[data-style] .cx-landing h3,
+html[data-style] .cx-landing .cx-band-head h2,
+html[data-style] .cx-landing strong {
+  color: var(--text);
+}
+
+html[data-style] .cx-landing .cx-band-head p,
+html[data-style] .cx-landing p {
+  color: var(--muted);
+}
+
+html[data-style] .cx-landing .cx-brass-text {
+  color: var(--sl-accent-bright, var(--accent));
+}
+
+html[data-style] .cx-landing .cx-kicker {
+  color: var(--sl-accent-bright, var(--accent));
+}
+
+html[data-style] .cx-landing table th,
+html[data-style] .cx-landing table td {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-style] .cx-landing .cx-compare-wrap table thead th {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+html[data-style] .cx-landing .cx-faq-q,
+html[data-style] .cx-landing .cx-faq-item button {
+  color: var(--text);
+  background: transparent;
+}
+
+/* ---------- Hero headline & eyebrow (eliminates pale blue gradient on light modes!) ---------- */
+html[data-style] .home-hero h1 span {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--sl-hero-accent, var(--sl-accent-bright, var(--accent)));
+}
+
+html[data-style] .eyebrow,
+html[data-style] .feature-kicker {
+  color: var(--sl-accent-bright, var(--accent));
+}
+
+html[data-style] .landing-main,
+html[data-style] .landing-view,
+html[data-style] .home-hub,
+html[data-style] .app-footer {
+  background: transparent;
+  color: var(--text);
+}
+
+/* ---------- Home Feature Carousel (fixes dark navy slab & invisible text on light themes!) ---------- */
+html[data-style] .feature-slide,
+html[data-style] .peek-carousel-slide.is-active .feature-slide {
+  background: var(--sl-card-bg, var(--panel));
+  border: var(--sl-card-border, 1px solid var(--border));
+  border-bottom: var(--sl-card-border-bottom, var(--sl-card-border, 1px solid var(--border)));
+  border-radius: var(--sl-panel-radius, var(--sl-card-radius, 22px));
+  box-shadow: var(--sl-card-shadow, none);
+  backdrop-filter: var(--sl-card-blur, none);
+  -webkit-backdrop-filter: var(--sl-card-blur, none);
+  color: var(--text);
+}
+
+html[data-style] .peek-carousel-slide.is-active .feature-slide {
+  border-color: var(--sl-card-hover-border, var(--accent));
+}
+
+html[data-style] .feature-copy h2,
+html[data-style] .feature-copy h3 {
+  color: var(--text);
+}
+
+html[data-style] .feature-pitch {
+  color: var(--muted);
+}
+
+html[data-style] .feature-tags li {
+  background: var(--sl-badge-bg, var(--panel-2));
+  border: var(--sl-badge-border, 1px solid var(--border));
+  border-radius: var(--sl-pill-radius, 999px);
+  color: var(--sl-badge-text, var(--text));
+}
+
+html[data-style] .feature-visual {
+  background: var(--sl-stat-bg, var(--bg-soft));
+  border: var(--sl-stat-border, 1px solid var(--border));
+  border-radius: var(--sl-stat-radius, 16px);
+}
+
+html[data-style] .peek-carousel-arrow,
+html[data-style] .peek-carousel-pause {
+  background: var(--sl-btn2-bg, var(--panel-2));
+  border: var(--sl-btn2-border, 1px solid var(--border));
+  color: var(--sl-btn2-text, var(--text));
+  border-radius: var(--sl-pill-radius, 999px);
+}
+
+html[data-style] .peek-carousel-arrow:hover,
+html[data-style] .peek-carousel-pause:hover {
+  background: var(--sl-btn2-hover-bg, var(--panel));
+  border-color: var(--accent);
+}
+
+html[data-style] .peek-carousel-dot-mark {
+  background: var(--border);
+}
+
+html[data-style] .peek-carousel-dot.is-active .peek-carousel-dot-mark {
+  background: var(--accent);
+}
+
+/* ---------- Review left sidebar actions & Next button ---------- */
+html[data-style] .side-nav-item {
+  color: var(--sl-nav-link-color, var(--text));
+  border-radius: var(--sl-btn2-radius, 10px);
+}
+
+html[data-style] .side-nav-item:hover:not(:disabled) {
+  color: var(--sl-nav-link-hover, var(--text));
+  background: var(--sl-nav-link-hover-bg, var(--panel-2));
+}
+
+html[data-style] .guided-next-btn {
+  background: var(--sl-btn-bg, var(--accent));
+  color: var(--sl-btn-text, #fff);
+  border: var(--sl-btn-border, 1px solid var(--accent));
+  border-bottom: var(--sl-btn-border-bottom, var(--sl-btn-border, 1px solid var(--accent)));
+  border-radius: var(--sl-btn-radius, 10px);
+  box-shadow: var(--sl-btn-shadow, none);
+  font-family: var(--sl-btn-font, var(--sl-font-body));
+  font-weight: var(--sl-btn-weight, 700);
+}
+
+html[data-style] .guided-next-btn:hover:not(:disabled) {
+  background: var(--sl-btn-hover-bg, var(--accent-strong));
+  color: var(--sl-btn-hover-text, var(--sl-btn-text, #fff));
+  border-color: var(--sl-btn-hover-border, var(--accent-strong));
+}
+
+/* ---------- Light-mode safety fixes for hardcoded white text/subtle dark tints ---------- */
+html[data-style-mode='light'] .side-nav-matchup,
+html[data-style-mode='light'] .muted,
+html[data-style-mode='light'] .player-rating,
+html[data-style-mode='light'] .depth-select,
+html[data-style-mode='light'] .footer {
+  color: var(--muted);
+}
+
+html[data-style-mode='light'] .home-hero,
+html[data-style-mode='light'] .feature-slide-visual,
+html[data-style-mode='light'] .mock-panel {
+  background: transparent;
+  color: var(--text);
+}
+
+html[data-style-mode='light'] .feature-visual {
+  background: var(--bg-soft);
+}
+
+html[data-style-mode='light'] .topbar-nav-link,
+html[data-style-mode='light'] .side-nav-btn,
+html[data-style-mode='light'] .move-cell,
+html[data-style-mode='light'] .move-num,
+html[data-style-mode='light'] .review-header h2,
+html[data-style-mode='light'] .card-title,
+html[data-style-mode='light'] .player-name {
+  color: var(--text);
+}
+
+html[data-style-mode='light'] .eval-bar-track {
+  border: 1px solid var(--border);
+}
+
+html[data-style-mode='light'] .dialog-backdrop,
+html[data-style-mode='light'] .review-ready-overlay {
+  background: rgba(20, 18, 15, 0.42);
+}
+
+html[data-style-mode='light'] .cx-footer a,
+html[data-style-mode='light'] .cx-footer button {
+  color: var(--muted);
+}
+
+html[data-style-mode='light'] .cx-footer a:hover,
+html[data-style-mode='light'] .cx-footer button:hover {
+  color: var(--text);
+}
+
+html[data-style-mode='light'] .cx-quick-option,
+html[data-style-mode='light'] .cx-sample-move,
+html[data-style-mode='light'] .cx-bento-card,
+html[data-style-mode='light'] .cx-tier-card,
+html[data-style-mode='light'] .cx-step-card {
+  background: var(--sl-stat-bg, var(--panel-2));
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-style-mode='light'] .cx-band-sample,
+html[data-style-mode='light'] .cx-band-bento,
+html[data-style-mode='light'] .cx-band-how,
+html[data-style-mode='light'] .cx-band-compare,
+html[data-style-mode='light'] .cx-band-curriculum,
+html[data-style-mode='light'] .cx-band-quick,
+html[data-style-mode='light'] .cx-band-faq,
+html[data-style-mode='light'] .cx-footer {
+  background: var(--sl-card-bg, var(--panel));
+  border: var(--sl-card-border, 1px solid var(--border));
+}
+
+/* Keep the full-page light background continuous behind all views */
+html[data-style-mode='light'],
+html[data-style-mode='light'] body,
+html[data-style-mode='light'] #root,
+html[data-style-mode='light'] .app,
+html[data-style-mode='light'] .app-main {
+  background-color: var(--bg);
+}
+
+/* Keep mock visual card backgrounds legible inside light themes */
+html[data-style-mode='light'] .feature-visual * {
+  color: inherit;
+}
+
+/* Keep feature mockup previews dark-framed where they depict a dark game board UI */
+html[data-style-mode='light'] .feature-visual .mock-board-wrap,
+html[data-style-mode='light'] .feature-visual .mock-review-card,
+html[data-style-mode='light'] .feature-visual .mock-principle-card,
+html[data-style-mode='light'] .feature-visual .mock-puzzle-card {
+  background: var(--panel);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-style-mode='light'] .feature-slide-visual,
+html[data-style-mode='light'] .mock-panel {
+  background: var(--sl-card-bg, var(--panel));
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-style-mode='light'] .home-hero {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-style] *,
+  html[data-style] *::before,
+  html[data-style] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Horizontal overflow safety ---------- */
+html[data-style],
+html[data-style] body,
+html[data-style] #root {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   Atlas / Kinetic Hub / Unified Sidebar / Fixed Workspace Token Bridge
+   Maps every newer ChessX surface onto the active Style Lab `--sl-*` system.
+   ========================================================================== */
+
+html[data-style] {
+  --atlas-canvas: var(--sl-bg, #0A0E17);
+  --atlas-card: var(--sl-card-bg, #131A26);
+  --atlas-card-solid: var(--sl-panel, #131A26);
+  --atlas-elevated: var(--sl-panel-2, #1A2232);
+  --atlas-brass: var(--sl-accent, #D4A442);
+  --atlas-brass-light: var(--sl-accent-bright, var(--sl-accent, #F2D28B));
+  --atlas-brass-lip: var(--sl-accent-strong, var(--sl-accent, #9A7120));
+  --atlas-border: var(--sl-border, rgba(212, 175, 55, 0.22));
+  --atlas-border-active: var(--sl-card-hover-border, var(--sl-accent, rgba(212, 175, 55, 0.65)));
+  --atlas-text: var(--sl-text, #F2F5FA);
+  --atlas-muted: var(--sl-muted, #9AA8BC);
+  --atlas-font-display: var(--sl-font-display, 'Inter', system-ui, sans-serif);
+  --atlas-font-body: var(--sl-font-body, 'Inter', system-ui, sans-serif);
+  --atlas-font-mono: var(--sl-font-label, 'JetBrains Mono', ui-monospace, monospace);
+}
+
+html[data-style] .app.view-home,
+html[data-style] .app.view-profile-reveal,
+html[data-style] .app.view-coach-select,
+html[data-style] .app.view-themes,
+html[data-style] .app.view-openings,
+html[data-style] .app.view-gym,
+html[data-style] .app.view-puzzles,
+html[data-style] .app.view-principles,
+html[data-style] .app.view-review,
+html[data-style] .app.view-review-drills {
+  background: var(--sl-canvas-bg, var(--sl-bg)) !important;
+  background-size: var(--sl-canvas-bg-size, auto) !important;
+  background-attachment: var(--sl-canvas-attachment, scroll) !important;
+  color: var(--sl-text) !important;
+  font-family: var(--sl-font-body, 'Inter', system-ui, sans-serif) !important;
+}
+
+/* Unified PC Sidebar */
+html[data-style] .app-sidebar {
+  background: var(--sl-sidenav-bg, var(--sl-panel)) !important;
+  border-right: var(--sl-sidenav-border, 1px solid var(--sl-border)) !important;
+  backdrop-filter: var(--sl-nav-blur, none) !important;
+  -webkit-backdrop-filter: var(--sl-nav-blur, none) !important;
+  color: var(--sl-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .app-sidebar-wordmark,
+html[data-style] .app-sidebar-brand {
+  color: var(--sl-wordmark-color, var(--sl-text)) !important;
+  font-family: var(--sl-font-display, var(--sl-font-body)) !important;
+}
+
+html[data-style] .app-sidebar-link,
+html[data-style] .app-sidebar-tool {
+  color: var(--sl-nav-link-color, var(--sl-muted)) !important;
+  border-radius: var(--sl-btn-radius, 10px) !important;
+}
+
+html[data-style] .app-sidebar-link:hover,
+html[data-style] .app-sidebar-tool:hover {
+  color: var(--sl-nav-link-hover, var(--sl-text)) !important;
+  background: var(--sl-nav-link-hover-bg, var(--sl-accent-soft)) !important;
+}
+
+html[data-style] .app-sidebar-link.is-active {
+  color: var(--sl-nav-active-color, var(--sl-accent-bright)) !important;
+  background: var(--sl-nav-active-bg, var(--sl-accent-soft)) !important;
+  border: 1px solid var(--sl-nav-active-border, var(--sl-accent)) !important;
+}
+
+html[data-style] .app-sidebar-coach {
+  background: var(--sl-card-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-stat-radius, 10px) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .app-sidebar-coach-sub {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .app-sidebar-collapse {
+  background: var(--sl-panel-2) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-muted) !important;
+}
+
+/* Atlas & Kinetic Cards */
+html[data-style] .atlas-feature-card,
+html[data-style] .kh-grand-card,
+html[data-style] .atlas-import-console,
+html[data-style] .kh-openings-board-card,
+html[data-style] .kh-openings-list-card,
+html[data-style] .kh-gym-play-card,
+html[data-style] .kh-gym-side-card,
+html[data-style] .pz-side-col,
+html[data-style] .pr-card,
+html[data-style] .ts-preview-stage,
+html[data-style] .ts-footer-banner {
+  background: var(--sl-card-bg, var(--sl-panel)) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-card-radius, 18px) !important;
+  box-shadow: var(--sl-card-shadow, none) !important;
+  backdrop-filter: var(--sl-card-blur, none) !important;
+  -webkit-backdrop-filter: var(--sl-card-blur, none) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .atlas-feature-footer,
+html[data-style] .kh-card-footer-row {
+  background: var(--sl-panel-2, var(--sl-card-bg)) !important;
+  border-top: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-card-footer-main,
+html[data-style] .atlas-feature-footer-text strong {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .atlas-feature-footer-text span {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .atlas-import-tab-pill {
+  background: var(--sl-badge-bg, var(--sl-accent-soft)) !important;
+  border: var(--sl-badge-border, 1px solid var(--sl-accent)) !important;
+  color: var(--sl-badge-text, var(--sl-accent-bright)) !important;
+  border-radius: var(--sl-pill-radius, 999px) !important;
+}
+
+/* Primary & Secondary CTAs */
+html[data-style] .atlas-cta-gold,
+html[data-style] .kh-returning-primary-btn,
+html[data-style] .dialog .btn-primary,
+html[data-style] .dialog .online-row .btn-primary {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border: var(--sl-btn-border, 1px solid var(--sl-accent)) !important;
+  border-radius: var(--sl-btn-radius, 12px) !important;
+  box-shadow: var(--sl-btn-shadow, none) !important;
+  font-family: var(--sl-btn-font, var(--sl-font-display)) !important;
+  font-weight: var(--sl-btn-weight, 700) !important;
+  letter-spacing: var(--sl-btn-tracking, 0em) !important;
+  text-transform: var(--sl-btn-transform, none) !important;
+  text-decoration: none;
+}
+
+html[data-style] .atlas-cta-gold:hover,
+html[data-style] .kh-returning-primary-btn:hover,
+html[data-style] .dialog .btn-primary:hover {
+  background: var(--sl-btn-hover-bg, var(--sl-accent-bright)) !important;
+  color: var(--sl-btn-hover-text, var(--sl-btn-text)) !important;
+  transform: var(--sl-btn-hover-transform, translateY(-1px)) !important;
+  box-shadow: var(--sl-btn-hover-shadow, var(--sl-btn-shadow, none)) !important;
+}
+
+html[data-style] .atlas-cta-outline,
+html[data-style] .kh-returning-secondary-btn,
+html[data-style] .kh-scan-shortcut {
+  background: var(--sl-btn2-bg, transparent) !important;
+  color: var(--sl-btn2-text, var(--sl-text)) !important;
+  border: var(--sl-btn2-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-btn2-radius, var(--sl-btn-radius, 10px)) !important;
+  box-shadow: var(--sl-btn2-shadow, none) !important;
+}
+
+/* Inputs */
+html[data-style] .atlas-import-input,
+html[data-style] .atlas-import-textarea,
+html[data-style] .online-row input,
+html[data-style] .drop-zone textarea {
+  background: var(--sl-input-bg, var(--sl-bg-soft)) !important;
+  border: var(--sl-input-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-input-radius, 10px) !important;
+  box-shadow: var(--sl-input-shadow, none) !important;
+  color: var(--sl-text) !important;
+}
+
+/* Returning Bar, Platform Tiles, Habit Faces, Gym Tiles, Tier Cards */
+html[data-style] .kh-returning-bar {
+  background: var(--sl-card-bg, var(--sl-panel)) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-card-radius, 16px) !important;
+  box-shadow: var(--sl-card-shadow, none) !important;
+}
+
+html[data-style] .kh-returning-detail,
+html[data-style] .kh-hero-sub,
+html[data-style] .atlas-editorial-item p,
+html[data-style] .atlas-faq-panel,
+html[data-style] .atlas-footer-legal,
+html[data-style] .atlas-footer-brand p,
+html[data-style] .atlas-preview-caption,
+html[data-style] .atlas-tier-fan-sub {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .kh-hero h1,
+html[data-style] .kh-hero h1 strong,
+html[data-style] .atlas-section-head h2,
+html[data-style] .atlas-editorial-item h3,
+html[data-style] .atlas-faq-trigger,
+html[data-style] .kh-odometer-gpu,
+html[data-style] .kh-streak-num,
+html[data-style] .kh-gym-tile-name,
+html[data-style] .atlas-tier-fan-head strong,
+html[data-style] .kh-opening-ticker strong,
+html[data-style] .atlas-footer-brand strong,
+html[data-style] .atlas-footer-col h3,
+html[data-style] .kh-subview-head h1 {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-hero h1 span,
+html[data-style] .kh-returning-user,
+html[data-style] .atlas-eyebrow,
+html[data-style] .kh-eco-pill {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .kh-platform-tile,
+html[data-style] .kh-gym-tile,
+html[data-style] .kh-famous-chip,
+html[data-style] .kh-habit-face,
+html[data-style] .kh-tier-orbit-card,
+html[data-style] .kh-opening-row {
+  background: var(--sl-stat-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-stat-radius, 12px) !important;
+  box-shadow: var(--sl-stat-shadow, none) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-platform-tile.is-active,
+html[data-style] .kh-gym-tile.is-spotlight,
+html[data-style] .kh-tier-orbit-card.is-center,
+html[data-style] .kh-opening-row.is-active {
+  border-color: var(--sl-accent) !important;
+  box-shadow: var(--sl-card-shadow, 0 0 0 1px var(--sl-accent)) !important;
+}
+
+html[data-style] .kh-habit-task,
+html[data-style] .kh-move-pct,
+html[data-style] .atlas-leak-row-label {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-gym-pill {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+/* Progress bars */
+html[data-style] .kh-move-bar-track,
+html[data-style] .atlas-xp-track,
+html[data-style] .atlas-leak-track {
+  height: var(--sl-progress-h, 8px) !important;
+  border-radius: var(--sl-progress-radius, 999px) !important;
+  background: var(--sl-progress-track, rgba(128, 128, 128, 0.2)) !important;
+  border: var(--sl-progress-border, none) !important;
+}
+
+html[data-style] .atlas-xp-fill,
+html[data-style] .atlas-leak-fill {
+  background: var(--sl-progress-fill, var(--sl-accent)) !important;
+  border-radius: var(--sl-progress-fill-radius, 999px) !important;
+}
+
+/* Import Dialog */
+html[data-style] .dialog {
+  background: var(--sl-panel) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-panel-radius, 20px) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .dialog-header h2,
+html[data-style] .dialog-tabs button.active,
+html[data-style] .import-platform-pill.is-active {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .dialog-tabs,
+html[data-style] .import-platform-switch {
+  background: var(--sl-bg-soft) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+}
+
+/* Editorial, FAQ & Footer */
+html[data-style] .atlas-faq-item,
+html[data-style] .atlas-footer,
+html[data-style] .atlas-built-with {
+  border-color: var(--sl-border) !important;
+}
+
+html[data-style] .atlas-footer-col button,
+html[data-style] .atlas-footer-col a,
+html[data-style] .atlas-built-with a {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .atlas-footer-col button:hover,
+html[data-style] .atlas-footer-col a:hover,
+html[data-style] .atlas-built-with a:hover {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+/* ---------- Light & Dark Theme Contrast Polish (all 14 Style Lab themes) ---------- */
+
+html[data-style] .atlas-feature-preview,
+html[data-style] .kh-preview-grand,
+html[data-style] .kh-preview-cinema {
+  background: var(--sl-bg-soft, var(--sl-panel)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .atlas-built-with {
+  background: var(--sl-panel) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-card-radius, 12px) !important;
+  backdrop-filter: var(--sl-stat-blur, none) !important;
+  -webkit-backdrop-filter: var(--sl-stat-blur, none) !important;
+}
+
+html[data-style] .atlas-built-with-label {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .atlas-built-with a {
+  background: var(--sl-panel-2) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-pause-btn,
+html[data-style] .atlas-theme-tag,
+html[data-style] .atlas-preset-pill,
+html[data-style] .atlas-fan-dot,
+html[data-style] .ts-filter-btn {
+  background: var(--sl-panel) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .atlas-fan-dot.is-active,
+html[data-style] .ts-filter-btn.is-active {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+html[data-style] .atlas-depth-pill,
+html[data-style] .atlas-eval-pill,
+html[data-style] .kh-eval-chip,
+html[data-style] .ts-sync-pill {
+  background: var(--sl-panel) !important;
+  border: 1.5px solid var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .ts-code-pill {
+  background: var(--sl-badge-bg, var(--sl-accent-soft)) !important;
+  border: var(--sl-badge-border, 1px solid var(--sl-accent)) !important;
+  color: var(--sl-badge-text, var(--sl-text)) !important;
+}
+
+html[data-style] .ts-mode-pill {
+  background: var(--sl-panel-2) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .ts-mini-stat,
+html[data-style] .ts-card {
+  background: var(--sl-panel) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-card-radius, 14px) !important;
+  backdrop-filter: var(--sl-stat-blur, none) !important;
+  -webkit-backdrop-filter: var(--sl-stat-blur, none) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .ts-mini-stat span,
+html[data-style] .ts-card-fonts,
+html[data-style] .ts-card-desc,
+html[data-style] .ts-preview-info p,
+html[data-style] .ts-head-sub {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .ts-mini-stat strong,
+html[data-style] .ts-card-name,
+html[data-style] .ts-preview-info h2,
+html[data-style] .ts-head h1 {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-habit-status {
+  color: var(--sl-text) !important;
+  font-weight: 800;
+}
+
+html[data-style] .kh-habit-check-badge {
+  background: #15803d !important;
+  border-color: var(--sl-border) !important;
+  color: #ffffff !important;
+}
+
+html[data-style] .active-profile-avatar {
+  background: var(--sl-panel) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .active-profile-name {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-habit-day {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-streak-num,
+html[data-style] .kh-streak-label {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-week-dot {
+  background: var(--sl-panel) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .kh-week-dot.is-done {
+  background: var(--good, #16a34a) !important;
+  color: #ffffff !important;
+}
+
+html[data-style] .kh-week-dot.is-today {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+html[data-style] .ts-card.is-active {
+  border-color: var(--sl-accent) !important;
+  box-shadow: var(--sl-card-shadow, 0 0 0 2px var(--sl-accent)) !important;
+}
+
+html[data-style] .ts-preview-board .atlas-mini-board {
+  border-color: var(--sl-border) !important;
+}
+
+html[data-style] .ts-swatch-orb {
+  border-color: var(--sl-bg) !important;
+}

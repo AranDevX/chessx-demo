@@ -1,0 +1,109 @@
+/* 05 — Gamified Tactile Dark (Duolingo-Style Dark Mode, Extruded 3D Pushables) */
+html[data-style='05'] {
+  color-scheme: dark;
+  --sl-bg: #141414;
+  --sl-bg-soft: #101010;
+  --sl-panel: #1f1f1f;
+  --sl-panel-2: #262626;
+  --sl-border: #333333;
+  --sl-text: #f5f5f5;
+  --sl-muted: #a3a3a3;
+  --sl-accent: #f5b928;
+  --sl-accent-bright: #ffd059;
+  --sl-accent-soft: rgba(245, 185, 40, 0.16);
+  --sl-accent-strong: #c48d0e;
+  --bg: var(--sl-bg);
+  --bg-soft: var(--sl-bg-soft);
+  --panel: var(--sl-panel);
+  --panel-2: var(--sl-panel-2);
+  --border: var(--sl-border);
+  --text: var(--sl-text);
+  --muted: var(--sl-muted);
+  --accent: var(--sl-accent);
+  --accent-soft: var(--sl-accent-soft);
+  --accent-strong: var(--sl-accent-strong);
+  --danger: #e5484d;
+  --bad: #f27c22;
+  --warn: #f5b928;
+  --good: #58cc02;
+  --radius: 16px;
+  --square-light: #e8e6de;
+  --square-dark: #5f7a4e;
+
+  --sl-font-display: 'Nunito', system-ui, sans-serif;
+  --sl-font-body: 'Nunito', system-ui, sans-serif;
+  --sl-font-label: 'Nunito', system-ui, sans-serif;
+  --sl-display-weight: 800;
+  --sl-display-tracking: -0.01em;
+  --sl-label-tracking: 0.08em;
+  --sl-label-weight: 800;
+  --sl-canvas-bg: #141414;
+  --sl-nav-bg: #141414;
+  --sl-nav-border: 2px solid #262626;
+  --sl-sidenav-bg: #171717;
+  --sl-sidenav-border: 2px solid #262626;
+  --sl-card-bg: #1f1f1f;
+  --sl-card-border: 2px solid #2e2e2e;
+  --sl-card-border-bottom: 5px solid #0c0c0c;
+  --sl-card-radius: 16px;
+  --sl-panel-radius: 20px;
+  --sl-card-shadow: none;
+  --sl-card-hover-bg: #242424;
+  --sl-card-hover-border: #f5b928;
+  --sl-speech-bg: #f8f8f8;
+  --sl-speech-text: #141414;
+  --sl-speech-border: 2px solid #e0e0e0;
+  --sl-speech-border-bottom: 4px solid #bdbdbd;
+  --sl-stat-bg: #1f1f1f;
+  --sl-stat-border: 2px solid #f5b928;
+  --sl-stat-border-bottom: 4px solid #9c710c;
+  --sl-stat-radius: 14px;
+  --sl-btn-bg: #f5b928;
+  --sl-btn-text: #141414;
+  --sl-btn-border: 2px solid #f5b928;
+  --sl-btn-border-bottom: 5px solid #c48d0e;
+  --sl-btn-radius: 14px;
+  --sl-btn-font: 'Nunito', system-ui, sans-serif;
+  --sl-btn-weight: 800;
+  --sl-btn-tracking: 0.04em;
+  --sl-btn-transform: uppercase;
+  --sl-btn-hover-bg: #ffc83d;
+  --sl-btn-hover-text: #141414;
+  --sl-btn-hover-border: #ffc83d;
+  --sl-btn-active-transform: translateY(3px);
+  --sl-btn-active-bb: 2px;
+  --sl-btn2-bg: #1f1f1f;
+  --sl-btn2-text: #f5f5f5;
+  --sl-btn2-border: 2px solid #383838;
+  --sl-btn2-border-bottom: 4px solid #0e0e0e;
+  --sl-btn2-radius: 14px;
+  --sl-input-bg: #111111;
+  --sl-input-border: 2px solid #333333;
+  --sl-input-radius: 14px;
+  --sl-progress-h: 14px;
+  --sl-progress-radius: 999px;
+  --sl-progress-track: #292929;
+  --sl-progress-border: 1px solid #101010;
+  --sl-progress-fill: repeating-linear-gradient(90deg, #f5b928 0 18px, #1f1f1f 18px 22px);
+  --sl-pill-radius: 999px;
+  --sl-badge-bg: rgba(245, 185, 40, 0.14);
+  --sl-badge-border: 2px solid #f5b928;
+  --sl-badge-text: #ffd059;
+  --sl-wordmark-color: #f5b928;
+  --sl-nav-active-bg: rgba(245, 185, 40, 0.14);
+  --sl-nav-active-color: #f5b928;
+  --sl-nav-active-border: #f5b928;
+}
+
+html[data-style='05'] .board {
+  border: 2px solid #2e2e2e;
+  border-bottom: 6px solid #0c0c0c;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+html[data-style='05'] .btn-secondary:active:not(:disabled),
+html[data-style='05'] .nav-buttons button:active:not(:disabled) {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
