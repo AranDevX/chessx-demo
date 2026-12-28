@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "ChessX — Chess Game Review",
-  "short_name": "ChessX",
-  "description": "Private in-browser chess game review powered by Stockfish 19.",
+  "name": "Chessux",
+  "short_name": "Chessux",
+  "description": "Free local-first chess game review, habit drills, and CC0 puzzles powered by Stockfish 19.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#213124",
-  "theme_color": "#213124",
+  "background_color": "#0A0E17",
+  "theme_color": "#0A0E17",
   "icons": [
     {
       "src": "./favicon.svg",

@@ -99,12 +99,16 @@ html[data-style] .cx-stat strong {
   font-variant-numeric: tabular-nums;
 }
 
-/* Wordmark override (removes hardcoded blue gradient text from ChessX default). */
+/* Wordmark override (removes hardcoded blue gradient text from default). */
 html[data-style] .topbar-wordmark {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
   color: var(--sl-wordmark-color, var(--text));
+}
+
+html[data-style] .brand-wordmark-ux {
+  color: var(--sl-accent-bright, var(--sl-accent, #D4A442));
 }
 
 /* ---------- Navigation shell ---------- */
