@@ -1617,6 +1617,90 @@ html[data-style] .puzzle-next-level span {
   color: var(--sl-text) !important;
 }
 
+/* Mobile-first Review chrome & Entry Gate theme bridge */
+html[data-style] .rv-top-matchup-bar,
+html[data-style] .rv-mobile-nav-row,
+html[data-style] .rv-options-sheet,
+html[data-style] .rv-entry-card {
+  background: var(--sl-panel) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .rv-top-icon-btn,
+html[data-style] .rv-matchup-name,
+html[data-style] .rv-step-btn,
+html[data-style] .rv-chip,
+html[data-style] .rv-sheet-head h2,
+html[data-style] .rv-sheet-action-btn,
+html[data-style] .rv-sheet-toggle-row,
+html[data-style] .rv-sheet-pref-row,
+html[data-style] .rv-picker-meta h1,
+html[data-style] .rv-import-card h1 {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .rv-matchup-vs,
+html[data-style] .rv-sheet-label,
+html[data-style] .rv-import-sub,
+html[data-style] .rv-chip-num {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .rv-matchup-pill,
+html[data-style] .rv-step-btn,
+html[data-style] .rv-chip,
+html[data-style] .rv-sheet-action-btn,
+html[data-style] .rv-sheet-toggle-row,
+html[data-style] .rv-sheet-pref-row {
+  background: var(--sl-panel-2) !important;
+  border-color: var(--sl-border) !important;
+}
+
+html[data-style] .rv-chip.is-active,
+html[data-style] .rv-matchup-side.is-winner {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style] .rv-next-primary,
+html[data-style] .rv-coach-ctx-btn.is-primary,
+html[data-style] .rv-seg-group button.is-active {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style] .rv-coach-ctx-btn {
+  background: var(--sl-btn2-bg, var(--sl-panel-2)) !important;
+  color: var(--sl-btn2-text, var(--sl-text)) !important;
+  border-color: var(--sl-border) !important;
+}
+
+html[data-style='05'] .rv-coach-ctx-btn:not(.is-primary) {
+  background: #e5e5e5 !important;
+  color: #141414 !important;
+  border-color: #a3a3a3 !important;
+}
+
+html[data-style] .rv-sample-link,
+html[data-style] .rv-picker-handle {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .coach-bubble-snug-popover {
+  background: var(--sl-bg, var(--sl-panel)) !important;
+  color: var(--sl-text) !important;
+  border: 1.5px solid var(--sl-accent, var(--sl-border)) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52) !important;
+}
+
+html[data-style='05'] .coach-bubble-snug-popover {
+  background: #f8f8f8 !important;
+  color: #141414 !important;
+  border-color: #bdbdbd !important;
+}
+
 /* Puzzles, Openings, Chess Gym & Home READY Pill */
 html[data-style] .puzzle-mode-tabs button {
   background: var(--sl-panel-2) !important;
