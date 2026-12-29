@@ -2457,12 +2457,48 @@ html[data-style] .puzzle-mode-tabs button {
   white-space: nowrap !important;
 }
 
-/* 14. Sidebar Wordmark & Collapse Button (no overlap on wide display fonts) */
-html[data-style] .app-sidebar-wordmark {
-  font-size: 15.5px !important;
-  letter-spacing: 0.03em !important;
+/* 14. Official Logo & Locked Syne Wordmark across ALL 15 themes (zero truncation) */
+html[data-style] .app-sidebar-wordmark,
+html[data-style] .topbar-wordmark,
+html[data-style] .side-nav-brand-title,
+html[data-style] .mobile-nav-brand strong,
+html[data-style] .atlas-footer-brand strong,
+html[data-style] .cx-dir-brand-name,
+html[data-style='01b'] .topbar-wordmark,
+html[data-style='06'] .topbar-wordmark,
+html[data-script='arabic'] .app-sidebar-wordmark,
+html[data-script='arabic'] .topbar-wordmark,
+html[data-script='arabic'] .side-nav-brand-title,
+html[data-script='arabic'] .mobile-nav-brand strong,
+html[data-script='arabic'] .atlas-footer-brand strong,
+html[data-script='cyrillic'] .app-sidebar-wordmark,
+html[data-script='cyrillic'] .topbar-wordmark {
+  font-family: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+html[data-style] .app-sidebar-wordmark,
+html[data-style] .topbar-wordmark,
+html[data-style] .side-nav-brand-title,
+html[data-style] .mobile-nav-brand strong {
+  font-size: 15px !important;
+}
+
+html[data-style] .brand-mark {
+  border-radius: 7px !important;
   overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  border: 1px solid rgba(212, 164, 66, 0.38) !important;
+  background: #0B0E18 !important;
+}
+
+html[data-style] .brand-wordmark-ux {
+  color: var(--sl-accent-bright, var(--sl-accent, #D4A442)) !important;
 }
 
 html[data-style] .app-sidebar-collapse {
@@ -2641,7 +2677,7 @@ html[data-script='arabic'] {
   --sl-btn-tracking: 0em;
 }
 
-html[data-script='arabic'] *:not(kbd):not(code):not(.engine-pill):not(.figurine-san) {
+html[data-script='arabic'] *:not(kbd):not(code):not(.engine-pill):not(.figurine-san):not(.app-sidebar-wordmark):not(.topbar-wordmark):not(.side-nav-brand-title):not(.brand-wordmark-ux) {
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
