@@ -2487,3 +2487,180 @@ html[data-style-mode='light'] .scorecard-phases-toggle {
 html[data-style-mode='light'] button:disabled {
   opacity: 0.56 !important;
 }
+
+/* ==========================================================================
+   Frosted Glass Headers, Opaque Card Fans, Fixed On-Dark Tokens & RTL Script
+   ========================================================================== */
+
+html[data-style] {
+  --on-dark-primary: #FAF7F0;
+  --on-dark-secondary: rgba(250, 247, 240, 0.80);
+  --on-dark-border: rgba(250, 247, 240, 0.24);
+  --on-dark-pill-bg: rgba(10, 14, 24, 0.72);
+}
+
+/* Sticky top header frosted masking across ALL themes (fixes atlasTokens specificity) */
+html[data-style] .app.view-home .app-topbar,
+html[data-style] .app.view-coach-select .app-topbar,
+html[data-style] .app-topbar,
+html[data-style] .mobile-nav-bar {
+  background: var(--sl-nav-bg, var(--sl-panel)) !important;
+  backdrop-filter: var(--sl-nav-blur, blur(16px) saturate(130%)) !important;
+  -webkit-backdrop-filter: var(--sl-nav-blur, blur(16px) saturate(130%)) !important;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  html[data-style] .app.view-home .app-topbar,
+  html[data-style] .app.view-coach-select .app-topbar,
+  html[data-style] .app-topbar,
+  html[data-style] .mobile-nav-bar {
+    background: var(--sl-bg, var(--sl-panel)) !important;
+  }
+}
+
+/* Battle Report Complete modal backdrop scrim on light themes */
+html[data-style-mode='light'] .analysis-overlay-backdrop {
+  background: rgba(12, 16, 26, 0.56) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Stacked/overlapping fanned card decks: always opaque/frosted, never transparent bleed */
+html[data-style] .kh-tier-orbit-card,
+html[data-style] .kh-habit-face {
+  background: var(--sl-panel) !important;
+  isolation: isolate;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Bright neo-brutalist card fans keep their vivid opaque fills (NOT dim glass) */
+html[data-style='04a'] .kh-tier-orbit-card,
+html[data-style='04a'] .kh-habit-face {
+  background: #ffc700 !important;
+}
+html[data-style='04b'] .kh-tier-orbit-card,
+html[data-style='04b'] .kh-habit-face {
+  background: #ff5a4e !important;
+}
+html[data-style='04c'] .kh-tier-orbit-card,
+html[data-style='04c'] .kh-habit-face {
+  background: #d8ff3e !important;
+}
+
+/* Fixed On-Dark tokens for Strategist Coach Cards (Salahuddin, Napoleon, Hannibal)
+   so light themes (01c, 03a, 03b, 03c, 04a, 04b) NEVER paint dark ink on dark navy. */
+html[data-style] .atlas-strategist-card,
+html[data-style] .coach-pick-slide {
+  background: #0D131E !important;
+  color: var(--on-dark-primary) !important;
+}
+
+html[data-style] .atlas-strategist-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(10, 14, 24, 0.94) 0%,
+    rgba(10, 14, 24, 0.60) 48%,
+    transparent 100%
+  ) !important;
+}
+
+html[data-style] .atlas-strategist-body {
+  background: linear-gradient(to bottom, rgba(10, 14, 24, 0.94), #0D131E) !important;
+  color: var(--on-dark-primary) !important;
+}
+
+html[data-style] .atlas-strategist-top strong,
+html[data-style] .coach-pick-slide h2,
+html[data-style] .coach-pick-title {
+  color: var(--on-dark-primary) !important;
+}
+
+html[data-style] .atlas-strategist-epigraph,
+html[data-style] .coach-pick-summary {
+  color: var(--on-dark-secondary) !important;
+}
+
+html[data-style] .atlas-strategist-tag,
+html[data-style] .coach-pick-tags li,
+html[data-style] .coach-pick-peak-pill {
+  color: var(--on-dark-primary) !important;
+  background: var(--on-dark-pill-bg) !important;
+  border-color: var(--on-dark-border) !important;
+}
+
+html[data-style] .atlas-strategist-card svg,
+html[data-style] .coach-pick-slide svg {
+  color: inherit;
+}
+
+html[data-style] .coach-pick-era,
+html[data-style] .coach-pick-motto {
+  color: #F2D28B !important;
+}
+
+/* Other always-dark pills/badges audited across all light themes */
+html[data-style] .coach-avatar-pill,
+html[data-style] .coach-avatar-name {
+  background: rgba(10, 14, 24, 0.84) !important;
+  color: var(--on-dark-primary) !important;
+}
+
+html[data-style] .coach-eval-pill {
+  background: #1e293b !important;
+  color: var(--on-dark-primary) !important;
+}
+
+html[data-style] .board-move-callout {
+  color: #ffffff !important;
+}
+
+html[data-style] .eval-bar-h-label.on-dark {
+  color: var(--on-dark-primary) !important;
+}
+
+html[data-style] .atlas-mini-badge.is-brilliant {
+  background: #10B981 !important;
+  color: #052E16 !important;
+}
+
+/* Theme-matched script font overrides for Arabic, Persian, Kurdish (RTL) & Russian (Cyrillic) */
+html[data-script='arabic'] {
+  --atlas-font-display: var(--lang-font-display, 'Amiri', 'Vazirmatn', serif);
+  --atlas-font-body: var(--lang-font-body, 'Vazirmatn', system-ui, sans-serif);
+  --sl-font-display: var(--lang-font-display, 'Cairo', 'Vazirmatn', sans-serif);
+  --sl-font-body: var(--lang-font-body, 'Vazirmatn', system-ui, sans-serif);
+  --sl-font-label: var(--lang-font-body, 'Vazirmatn', system-ui, sans-serif);
+  --sl-display-tracking: 0em;
+  --sl-label-tracking: 0em;
+  --sl-btn-tracking: 0em;
+}
+
+html[data-script='arabic'] *:not(kbd):not(code):not(.engine-pill):not(.figurine-san) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html[data-script='cyrillic'] {
+  --atlas-font-display: var(--lang-font-display, 'Manrope', 'Inter', system-ui, sans-serif);
+  --atlas-font-body: var(--lang-font-body, 'Inter', 'Manrope', system-ui, sans-serif);
+  --sl-font-display: var(--lang-font-display, 'Manrope', 'Inter', system-ui, sans-serif);
+  --sl-font-body: var(--lang-font-body, 'Inter', 'Manrope', system-ui, sans-serif);
+  --sl-font-label: var(--lang-font-body, 'Inter', 'Manrope', system-ui, sans-serif);
+}
+
+/* Keep inline icon+select wrappers cleanly single-bordered across all 14 themes */
+html[data-style] .topbar-lang-wrap select,
+html[data-style] .app-sidebar-select-wrap select {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+/* Sidebar border flips cleanly in RTL */
+html[dir='rtl'] .app-sidebar {
+  border-right: none !important;
+  border-left: var(--sl-sidenav-border, 1px solid var(--sl-border)) !important;
+}
