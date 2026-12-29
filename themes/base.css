@@ -1055,9 +1055,18 @@ html[data-style] .atlas-built-with-label {
 }
 
 html[data-style] .atlas-built-with a {
-  background: var(--sl-panel-2) !important;
-  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--sl-pill-radius, 999px) !important;
+  padding: 5px 10px 5px 6px !important;
   color: var(--sl-text) !important;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease !important;
+}
+
+html[data-style] .atlas-built-with a:hover {
+  background: var(--sl-panel-2) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
 }
 
 html[data-style] .kh-pause-btn,
