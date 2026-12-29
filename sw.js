@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL */
-const CACHE_NAME = 'chessx-static-v18';
+const CACHE_NAME = 'chessx-static-v19';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
