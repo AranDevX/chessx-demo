@@ -1229,7 +1229,19 @@ html[data-style] .app.is-focus-mode .card {
   padding: 12px 14px !important;
   border-width: 1px !important;
   border-bottom-width: 2px !important;
+  border-radius: 16px !important;
   box-shadow: none !important;
+}
+
+html[data-style] .engine-pill {
+  padding: 3px 10px !important;
+  line-height: 1.2 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
 }
 
 html[data-style] .app.view-review .guided-bar,
