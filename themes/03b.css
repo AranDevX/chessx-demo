@@ -50,7 +50,7 @@ html[data-style='03b'] {
   --sl-card-hover-border: #6d826e;
   --sl-stat-bg: #dfddd3;
   --sl-stat-border: 1px solid transparent;
-  --sl-stat-radius: 999px;
+  --sl-stat-radius: 16px;
   --sl-btn-bg: #1c2b22;
   --sl-btn-text: #f3f2ec;
   --sl-btn-border: 1px solid #1c2b22;

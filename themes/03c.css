@@ -85,3 +85,18 @@ html[data-style='03c'] .coach-bubble-card {
   background: #f7f3ec;
   border: 1px solid #d0c4b2;
 }
+
+html[data-style='03c'] .kh-tier-orbit-card,
+html[data-style='03c'] .kh-habit-face,
+html[data-style='03c'] .kh-platform-tile,
+html[data-style='03c'] .kh-gym-tile,
+html[data-style='03c'] .atlas-import-console {
+  background: #f7f3ec !important;
+  border: 1px solid #c9bba6 !important;
+  border-radius: 8px !important;
+}
+
+html[data-style='03c'] .kh-tier-orbit-card.is-center,
+html[data-style='03c'] .kh-platform-tile.is-active {
+  border-color: #b8862d !important;
+}

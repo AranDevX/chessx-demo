@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL */
-const CACHE_NAME = 'chessx-static-v12';
+const CACHE_NAME = 'chessx-static-v13';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -7,7 +7,13 @@ self.addEventListener('install', (event) => {
       .open(CACHE_NAME)
       .then((cache) =>
         Promise.allSettled(
-          ['./', './manifest.webmanifest', './favicon.svg'].map((asset) => cache.add(asset))
+          [
+            './',
+            './manifest.webmanifest',
+            './chessux-logo.webp',
+            './favicon-32.png',
+            './icon-192.png',
+          ].map((asset) => cache.add(asset))
         )
       )
       .then(() => self.skipWaiting())
@@ -74,6 +80,11 @@ self.addEventListener('fetch', (event) => {
     url.pathname.includes('/stockfish/') ||
     url.pathname.includes('/vendor/fenshot/') ||
     url.pathname.endsWith('/openings.tsv') ||
+    url.pathname.endsWith('/chessux-logo.webp') ||
+    url.pathname.endsWith('/favicon-32.png') ||
+    url.pathname.endsWith('/icon-192.png') ||
+    url.pathname.endsWith('/icon-512.png') ||
+    url.pathname.endsWith('/apple-touch-icon.png') ||
     url.pathname.endsWith('/favicon.svg') ||
     url.pathname.endsWith('/manifest.webmanifest');
 

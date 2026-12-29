@@ -533,7 +533,7 @@ html[data-style] .feature-tags li {
 html[data-style] .feature-visual {
   background: var(--sl-stat-bg, var(--bg-soft));
   border: var(--sl-stat-border, 1px solid var(--border));
-  border-radius: var(--sl-stat-radius, 16px);
+  border-radius: var(--sl-card-radius, 16px);
 }
 
 html[data-style] .peek-carousel-arrow,
@@ -940,12 +940,19 @@ html[data-style] .kh-eco-pill {
 }
 
 html[data-style] .kh-gym-tile,
-html[data-style] .kh-famous-chip,
 html[data-style] .kh-habit-face,
 html[data-style] .kh-tier-orbit-card {
   background: var(--sl-stat-bg, var(--sl-panel-2)) !important;
   border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
-  border-radius: var(--sl-stat-radius, 12px) !important;
+  border-radius: var(--sl-card-radius, 18px) !important;
+  box-shadow: var(--sl-stat-shadow, none) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-famous-chip {
+  background: var(--sl-stat-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-pill-radius, 999px) !important;
   box-shadow: var(--sl-stat-shadow, none) !important;
   color: var(--sl-text) !important;
 }
@@ -954,9 +961,15 @@ html[data-style] .kh-platform-tile,
 html[data-style] .kh-opening-row {
   background: var(--sl-panel, var(--sl-panel-2)) !important;
   border: var(--sl-stat-border, 1px solid var(--sl-border)) !important;
-  border-radius: var(--sl-stat-radius, 12px) !important;
+  border-radius: var(--sl-card-radius, 14px) !important;
   box-shadow: var(--sl-stat-shadow, none) !important;
   color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-platform-tile {
+  font-family: var(--sl-font-body, system-ui, sans-serif) !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
 }
 
 html[data-style] .kh-platform-tile.is-active,
@@ -2510,7 +2523,42 @@ html[data-style] .app.view-review .app-sidebar {
   scrollbar-width: thin;
 }
 
-/* 15. Light-mode muted text bump for 01c/03a/03b/03c/04a/04b practice labels */
+/* 15. Light-mode contrast polish for badges, stamps, arrows & practice labels */
+html[data-style-mode='light'] .atlas-tier-fan-badge {
+  background: var(--sl-accent-soft, rgba(109, 130, 110, 0.16)) !important;
+  color: var(--sl-text) !important;
+  border: 1px solid var(--sl-accent) !important;
+  font-weight: 700 !important;
+}
+
+html[data-style-mode='light'] .atlas-brass-stamp,
+html[data-style-mode='light'] .atlas-brass-stamp.is-emerald,
+html[data-style-mode='light'] .atlas-brass-stamp.is-sapphire,
+html[data-style-mode='light'] .atlas-brass-stamp.is-crimson {
+  background: var(--sl-panel) !important;
+  color: var(--sl-text) !important;
+  border: 1.5px solid var(--sl-accent) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+}
+
+html[data-style-mode='light'] .atlas-feature-arrow {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style-mode='light'] .atlas-feature-footer:hover .atlas-feature-arrow,
+html[data-style-mode='light'] .kh-card-footer-main:hover .atlas-feature-arrow {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  border-color: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, #ffffff) !important;
+}
+
+html[data-style-mode='light'] .kh-famous-title {
+  background: rgba(185, 28, 28, 0.12) !important;
+  color: #991B1B !important;
+}
+
 html[data-style-mode='light'] .practice-chip-played,
 html[data-style-mode='light'] .scorecard-sym-mid-label,
 html[data-style-mode='light'] .scorecard-legend-note,
