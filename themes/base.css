@@ -1869,10 +1869,6 @@ html[data-style] .mobile-bottom-nav a.is-active {
   border: 1px solid var(--sl-nav-active-border, var(--sl-accent)) !important;
 }
 
-html[data-style='06'] .mobile-bottom-nav {
-  background: rgba(6, 10, 19, 0.88) !important;
-}
-
 html[data-style-mode='light'] .ao-discovery-pill.is-brilliant {
   background: #ccfbf1 !important;
   border-color: #0f766e !important;
@@ -2509,7 +2505,7 @@ html[data-style] .mobile-nav-bar {
   -webkit-backdrop-filter: var(--sl-nav-blur, blur(16px) saturate(130%)) !important;
 }
 
-@supports not (backdrop-filter: blur(1px)) {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-style] .app.view-home .app-topbar,
   html[data-style] .app.view-coach-select .app-topbar,
   html[data-style] .app-topbar,
