@@ -2743,6 +2743,48 @@ html[data-script='cyrillic'] {
   --sl-font-label: var(--lang-font-body, 'Inter', 'Manrope', system-ui, sans-serif);
 }
 
+html[data-script='urdu'] {
+  --atlas-font-display: var(--lang-font-display, 'Noto Nastaliq Urdu', 'Vazirmatn', serif);
+  --atlas-font-body: var(--lang-font-body, 'Noto Nastaliq Urdu', 'Vazirmatn', sans-serif);
+  --sl-font-display: var(--lang-font-display, 'Noto Nastaliq Urdu', 'Vazirmatn', serif);
+  --sl-font-body: var(--lang-font-body, 'Noto Nastaliq Urdu', 'Vazirmatn', sans-serif);
+  --sl-font-label: var(--lang-font-body, 'Noto Nastaliq Urdu', 'Vazirmatn', sans-serif);
+  --sl-body-lh: 1.95;
+}
+
+html[data-script='urdu'] *:not(kbd):not(code):not(.engine-pill):not(.figurine-san):not(.app-sidebar-wordmark):not(.topbar-wordmark):not(.side-nav-brand-title):not(.brand-wordmark-ux) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html[data-script='cjk-sc'],
+html[data-script='cjk-jp'],
+html[data-script='devanagari'] {
+  --atlas-font-display: var(--lang-font-display, system-ui, sans-serif);
+  --atlas-font-body: var(--lang-font-body, system-ui, sans-serif);
+  --sl-font-display: var(--lang-font-display, system-ui, sans-serif);
+  --sl-font-body: var(--lang-font-body, system-ui, sans-serif);
+  --sl-font-label: var(--lang-font-body, system-ui, sans-serif);
+}
+
+/* Google Sign-In theme bridge */
+html[data-style] .google-auth-btn,
+html[data-style] .google-auth-pill {
+  background: var(--sl-panel-2, var(--sl-card-bg));
+  border-color: var(--sl-border);
+  border-radius: var(--sl-card-radius, 10px);
+  color: var(--sl-text);
+}
+
+html[data-style] .google-auth-btn:hover:not(:disabled) {
+  border-color: var(--sl-accent);
+  background: var(--sl-accent-soft);
+}
+
+html[data-style] .google-auth-note {
+  color: var(--sl-muted);
+}
+
 /* Keep inline icon+select wrappers cleanly single-bordered across all 14 themes */
 html[data-style] .topbar-lang-wrap select,
 html[data-style] .app-sidebar-select-wrap select {
