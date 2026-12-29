@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0E17" />
+    <title>Privacy Policy — Chessux</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0e17;
+        --card: #131a26;
+        --border: rgba(212, 175, 55, 0.24);
+        --text: #f3efe9;
+        --muted: #b6bcc8;
+        --accent: #d4a442;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 40px 20px 64px;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 28px;
+      }
+      a { color: var(--accent); }
+      h1 { margin: 0 0 6px; font-size: 1.85rem; }
+      h2 { margin: 26px 0 8px; font-size: 1.15rem; color: var(--accent); }
+      .meta { margin: 0 0 24px; color: var(--muted); font-size: 0.92rem; }
+      ul { padding-left: 20px; }
+      li { margin: 6px 0; }
+      .back { display: inline-block; margin-bottom: 18px; text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">&larr; Back to Chessux</a>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: December 29, 2026 &middot; Chessux (<a href="https://chessux.com">https://chessux.com</a>)</p>
+
+      <p>
+        Chessux is an independent, local-first chess analysis and training web app. Most processing happens directly
+        inside your browser, and we do not sell your data or run third-party advertising trackers.
+      </p>
+
+      <h2>1. Data Stored Locally in Your Browser</h2>
+      <p>
+        Your selected username, preferred coach, theme, language, analyzed games, drill queues, and puzzle progress are
+        saved locally in your browser via <code>localStorage</code> and <code>IndexedDB</code> so you can pick up where
+        you left off. You can clear this data at any time through your browser settings.
+      </p>
+
+      <h2>2. Optional Google Sign-In</h2>
+      <p>
+        Signing in with Google is completely optional. If you choose to sign in using Google Identity Services, Chessux
+        requests only basic profile information (<code>openid</code>, <code>email</code>, and <code>profile</code>:
+        your Google account ID, display name, email address, and profile photo URL).
+      </p>
+      <ul>
+        <li>That profile information is decoded and stored <strong>locally in your browser</strong> to display your account pill.</li>
+        <li>Chessux does <strong>not</strong> access your Gmail, Drive, Contacts, Calendar, or other Google services.</li>
+        <li>Chessux does <strong>not</strong> sell, rent, or transfer Google user data to third parties or advertisers.</li>
+        <li>Signing out removes the stored profile from your browser and disables automatic sign-in selection.</li>
+      </ul>
+
+      <h2>3. Chess Analysis &amp; External Public APIs</h2>
+      <ul>
+        <li><strong>Engine &amp; Screenshot Scanner:</strong> Stockfish game review and board screenshot scanning run client-side in your browser. Uploaded screenshots are never sent to a Chessux server.</li>
+        <li><strong>Public Chess APIs:</strong> When you look up a Chess.com or Lichess username, open the opening explorer, or query tablebases, requests are made to those services' public read-only APIs (via a same-origin read-only proxy on <code>chessux.com</code> for Chess.com archive CORS compatibility).</li>
+        <li><strong>Fonts:</strong> Web fonts may be loaded from Google Fonts.</li>
+      </ul>
+
+      <h2>4. Hosting &amp; Standard Logs</h2>
+      <p>
+        Chessux is served over HTTPS via Cloudflare Pages. Like most web hosts, Cloudflare may temporarily process
+        standard technical request data (such as IP address and user agent) for security, DDoS protection, and delivery.
+      </p>
+
+      <h2>5. Contact &amp; Deletion</h2>
+      <p>
+        Because account state is stored locally in your browser, clearing site data or clicking <strong>Sign out</strong>
+        deletes it immediately. For any privacy questions, contact
+        <a href="mailto:support@chessux.com">support@chessux.com</a>.
+      </p>
+    </main>
+  </body>
+</html>
