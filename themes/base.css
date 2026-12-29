@@ -2730,6 +2730,11 @@ html[data-script='arabic'] *:not(kbd):not(code):not(.engine-pill):not(.figurine-
   text-transform: none !important;
 }
 
+html[data-script='arabic'] .kh-hero h1,
+html[data-script='arabic'] .ts-head h1 {
+  line-height: 1.32 !important;
+}
+
 html[data-script='cyrillic'] {
   --atlas-font-display: var(--lang-font-display, 'Manrope', 'Inter', system-ui, sans-serif);
   --atlas-font-body: var(--lang-font-body, 'Inter', 'Manrope', system-ui, sans-serif);
@@ -2752,4 +2757,86 @@ html[data-style] .app-sidebar-select-wrap select {
 html[dir='rtl'] .app-sidebar {
   border-right: none !important;
   border-left: var(--sl-sidenav-border, 1px solid var(--sl-border)) !important;
+}
+
+/* ---------- Custom Language Picker Theme Bridge (all 15 themes) ---------- */
+html[data-style] .lang-picker-trigger {
+  background: var(--sl-panel-2, var(--sl-card-bg));
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-card-radius, 10px);
+  color: var(--sl-text);
+  box-shadow: var(--sl-stat-shadow, none);
+}
+
+html[data-style] .lang-picker.is-topbar .lang-picker-trigger {
+  border-radius: var(--sl-pill-radius, 999px);
+}
+
+html[data-style] .lang-picker-trigger:hover,
+html[data-style] .lang-picker.is-open .lang-picker-trigger {
+  border-color: var(--sl-accent);
+  background: var(--sl-accent-soft);
+  color: var(--sl-text);
+}
+
+html[data-style] .lang-picker-menu {
+  background: var(--sl-panel, var(--bg));
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-card-radius, 14px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  color: var(--sl-text);
+}
+
+html[data-style-mode='light'] .lang-picker-menu {
+  box-shadow: 0 16px 36px rgba(24, 18, 12, 0.16), 0 2px 6px rgba(24, 18, 12, 0.08);
+}
+
+html[data-style] .lang-picker-option {
+  color: var(--sl-text);
+  border-radius: calc(var(--sl-card-radius, 10px) * 0.72);
+}
+
+html[data-style] .lang-picker-option:hover {
+  background: var(--sl-panel-2);
+  color: var(--sl-text);
+}
+
+html[data-style] .lang-picker-option.is-active {
+  background: var(--sl-accent-soft);
+  border-color: var(--sl-accent);
+  color: var(--sl-text);
+}
+
+html[data-style] .lang-option-code {
+  color: var(--sl-muted);
+  opacity: 0.9;
+}
+
+html[data-style] .lang-option-check {
+  color: var(--sl-accent-bright, var(--sl-accent));
+}
+
+html[data-style] .lang-flag-badge {
+  box-shadow: 0 0 0 1px var(--sl-border), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+html[data-style] .rv-sheet-lang-label {
+  color: var(--sl-muted);
+}
+
+html[data-style] .lang-sheet-pill {
+  background: var(--sl-panel-2);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-pill-radius, 10px);
+  color: var(--sl-text);
+}
+
+html[data-style] .lang-sheet-pill:hover {
+  border-color: var(--sl-accent);
+}
+
+html[data-style] .lang-sheet-pill.is-active {
+  background: var(--sl-accent-soft);
+  border-color: var(--sl-accent);
+  color: var(--sl-text);
 }
