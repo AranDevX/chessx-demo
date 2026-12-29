@@ -2785,6 +2785,46 @@ html[data-style] .google-auth-note {
   color: var(--sl-muted);
 }
 
+/* Mobile Slide-Out Menu Drawer theme bridge */
+html[data-style] .mobile-drawer {
+  background: var(--sl-sidenav-bg, var(--sl-panel, var(--sl-bg)));
+  border-color: var(--sl-border);
+  color: var(--sl-text);
+  backdrop-filter: var(--sl-backdrop, none);
+  -webkit-backdrop-filter: var(--sl-backdrop, none);
+}
+
+html[data-style] .mobile-drawer-head,
+html[data-style] .mobile-drawer-divider {
+  border-color: var(--sl-border);
+}
+
+html[data-style] .mobile-drawer-divider {
+  background: var(--sl-border);
+}
+
+html[data-style] .mobile-drawer-close,
+html[data-style] .mobile-drawer-coach {
+  background: var(--sl-panel-2, var(--sl-card-bg));
+  border-color: var(--sl-border);
+  color: var(--sl-text);
+}
+
+html[data-style] .mobile-drawer-label {
+  color: var(--sl-muted);
+}
+
+html[data-style] .mobile-drawer-link {
+  color: var(--sl-muted);
+  border-radius: var(--sl-card-radius, 11px);
+}
+
+html[data-style] .mobile-drawer-link.is-active {
+  background: var(--sl-accent-soft);
+  border-color: var(--sl-accent);
+  color: var(--sl-accent);
+}
+
 /* Keep inline icon+select wrappers cleanly single-bordered across all 14 themes */
 html[data-style] .topbar-lang-wrap select,
 html[data-style] .app-sidebar-select-wrap select {
