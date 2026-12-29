@@ -1810,3 +1810,668 @@ html[data-style] .atlas-source-tab.is-active {
   border-color: var(--sl-accent) !important;
   color: var(--sl-btn-text, var(--sl-bg)) !important;
 }
+
+/* ==========================================================================
+   All-Theme Contrast & Overflow Audit Fixes (15 Themes · All Tabs & Views)
+   Covers: Player avatars, mobile bottom nav, 3-tab review bar, transport
+   dock, Depth boost, Human moves, Broken Principles, Insights, Overlay,
+   Board Scanner, Principles Lab, Gym pills, Sidebar header, Review Options.
+   ========================================================================== */
+
+/* 1. White & Black Player Avatars (monogram legibility across all 15 themes) */
+html[data-style] .player-avatar.is-white,
+html[data-style] .scorecard-avatar.is-white {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.28) !important;
+}
+
+html[data-style] .player-avatar.is-black,
+html[data-style] .scorecard-avatar.is-black {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+/* 2. Mobile Bottom Nav (fixes dark slab + dark ink on all 6 light themes) */
+html[data-style] .mobile-bottom-nav {
+  background: var(--sl-nav-bg, var(--sl-panel)) !important;
+  border-top: var(--sl-nav-border, 1px solid var(--sl-border)) !important;
+  backdrop-filter: var(--sl-nav-blur, blur(16px)) !important;
+  -webkit-backdrop-filter: var(--sl-nav-blur, blur(16px)) !important;
+}
+
+html[data-style] .mobile-bottom-nav a {
+  color: var(--sl-text) !important;
+  opacity: 0.72;
+}
+
+html[data-style] .mobile-bottom-nav a svg {
+  color: inherit !important;
+}
+
+html[data-style] .mobile-bottom-nav a.is-active {
+  opacity: 1;
+  color: var(--sl-nav-active-color, var(--sl-accent-bright, var(--sl-accent))) !important;
+  background: var(--sl-nav-active-bg, var(--sl-accent-soft)) !important;
+  border: 1px solid var(--sl-nav-active-border, var(--sl-accent)) !important;
+}
+
+html[data-style='06'] .mobile-bottom-nav {
+  background: rgba(6, 10, 19, 0.88) !important;
+}
+
+html[data-style-mode='light'] .ao-discovery-pill.is-brilliant {
+  background: #ccfbf1 !important;
+  border-color: #0f766e !important;
+  color: #134e4a !important;
+}
+
+html[data-style-mode='light'] .ao-discovery-pill.is-great {
+  background: #dbeafe !important;
+  border-color: #1d4ed8 !important;
+  color: #1e3a8a !important;
+}
+
+html[data-style-mode='light'] .ao-discovery-pill.is-blunder {
+  background: #fee2e2 !important;
+  border-color: #b91c1c !important;
+  color: #7f1d1d !important;
+}
+
+/* 3. Review 3-Tab Bar + Gear (eliminates bright yellow/coral/lime --sl-stat-bg) */
+html[data-style] .panel-tabs.is-atlas-3tab,
+html[data-style] .app.view-review .panel-tabs.is-atlas-3tab,
+html[data-style] .app.is-focus-mode .panel-tabs.is-atlas-3tab {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  box-shadow: none !important;
+  padding: 4px !important;
+}
+
+html[data-style] .panel-tabs.is-atlas-3tab button[role='tab'] {
+  background: transparent !important;
+  color: var(--sl-text) !important;
+  opacity: 0.8;
+  border: 1px solid transparent !important;
+  font-family: var(--sl-font-body, system-ui, sans-serif) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .panel-tabs.is-atlas-3tab button[role='tab']:hover {
+  opacity: 1;
+  background: var(--sl-accent-soft) !important;
+}
+
+html[data-style] .panel-tabs.is-atlas-3tab button[role='tab'].active,
+html[data-style] .panel-tabs.is-atlas-3tab button[role='tab'][aria-selected='true'] {
+  opacity: 1;
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-style='01a'] .panel-tabs.is-atlas-3tab button[role='tab'].active {
+  background: #c49a45 !important;
+  color: #0b0e14 !important;
+  border-color: #c49a45 !important;
+}
+
+html[data-style='02c'] .panel-tabs.is-atlas-3tab button[role='tab'].active {
+  background: #d99b26 !important;
+  color: #16181a !important;
+  border-color: #d99b26 !important;
+}
+
+html[data-style] .panel-tabs-gear {
+  background: var(--sl-panel) !important;
+  color: var(--sl-text) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .panel-tabs-gear:hover {
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+/* 4. Guided Transport Dock (`<<`, `<`, `>`, `>>`) */
+html[data-style] .guided-dock-btn {
+  background: var(--sl-btn2-bg, var(--sl-panel-2)) !important;
+  color: var(--sl-btn2-text, var(--sl-text)) !important;
+  border: 1px solid var(--sl-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .guided-dock-btn:hover:not(:disabled) {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .guided-dock-btn:disabled {
+  opacity: 0.36 !important;
+}
+
+/* 5. Analysis Kickoff, Depth Boost & Human Moves */
+html[data-style] .analysis-kickoff-card {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .analysis-kickoff-copy strong {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .analysis-kickoff-copy p {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .analysis-kickoff-btn {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border: 1px solid var(--sl-accent) !important;
+}
+
+html[data-style='01a'] .analysis-kickoff-btn,
+html[data-style='02c'] .analysis-kickoff-btn {
+  background: var(--sl-accent) !important;
+  color: var(--sl-bg) !important;
+}
+
+html[data-style] .depth-boost-track {
+  background: var(--sl-bg-soft, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .depth-boost-fill {
+  background: var(--sl-progress-fill, var(--sl-accent)) !important;
+}
+
+html[data-style] .depth-boost-badge {
+  background: var(--sl-panel) !important;
+  border: 1.5px solid var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-style] .depth-boost-btn {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .depth-boost-btn:hover:not(:disabled) {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+}
+
+html[data-style] .human-move-toggle {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .human-switch {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .human-switch.is-on {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style] .human-switch-knob {
+  background: var(--sl-muted) !important;
+}
+
+html[data-style] .human-switch.is-on .human-switch-knob {
+  background: var(--sl-accent) !important;
+}
+
+html[data-style] .human-elo-select,
+html[data-style] .human-elo-select option {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .human-move-result {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .human-move-play {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style='01a'] .human-move-play,
+html[data-style='02c'] .human-move-play {
+  background: var(--sl-accent) !important;
+  color: var(--sl-bg) !important;
+}
+
+/* 6. Broken Principles Pill & Drawer (themed, normal flow) */
+html[data-style] .broken-principles-pill {
+  background: var(--sl-panel-2) !important;
+  color: var(--sl-text) !important;
+  border: 1.5px solid var(--danger, #dc2626) !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .broken-principles-drawer {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .broken-principle-row {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style-mode='light'] .broken-principle-count {
+  color: #b91c1c !important;
+}
+
+/* 7. Insights Tab (WCAG AA on light & dark themes) */
+html[data-style] .gi-verdict-bubble {
+  background: var(--sl-speech-bg, var(--sl-panel)) !important;
+  border: var(--sl-speech-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-speech-text, var(--sl-text)) !important;
+}
+
+html[data-style] .gi-verdict-bubble p {
+  color: inherit !important;
+}
+
+html[data-style] .gi-card {
+  background: var(--sl-card-bg, var(--sl-panel)) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .gi-card-head h3,
+html[data-style] .gi-metric-label,
+html[data-style] .gi-empty h3 {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .gi-benchmark-pill {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .gi-diverge-track {
+  background: var(--sl-bg-soft, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .gi-hb-player,
+html[data-style] .gi-hb-scores .is-w {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .gi-hb-scores .is-b,
+html[data-style] .gi-empty p {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .gi-heartbeat-svg {
+  background: var(--sl-bg-soft, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style-mode='light'] .gi-metric-delta.is-above {
+  color: #047857 !important;
+}
+
+html[data-style-mode='light'] .gi-metric-delta.is-below {
+  color: #b91c1c !important;
+}
+
+html[data-style-mode='light'] .gi-metric-delta.is-even {
+  color: #92400e !important;
+}
+
+html[data-style-mode='light'] .gi-metric-delta.is-nodata {
+  color: #475569 !important;
+}
+
+html[data-style-mode='light'] .scorecard-equiv {
+  color: var(--sl-muted) !important;
+}
+
+/* 8. Principles Lab (fixes dark navy card + invisible pills on light themes) */
+html[data-style] .principles-pill-row span {
+  background: var(--sl-badge-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-badge-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-badge-text, var(--sl-text)) !important;
+}
+
+html[data-style] .principles-tier-card {
+  background: var(--sl-card-bg, var(--sl-panel)) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-tier-card.is-active {
+  border-color: var(--sl-accent) !important;
+  box-shadow: 0 0 0 2px var(--sl-accent-soft) !important;
+}
+
+html[data-style] .principles-tier-count {
+  background: var(--sl-badge-bg, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-accent) !important;
+  color: var(--sl-badge-text, var(--sl-text)) !important;
+}
+
+html[data-style] .principles-tier-meta strong {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-tier-meta span,
+html[data-style] .principles-estimate {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .principles-panel {
+  background: var(--sl-card-bg, var(--sl-panel)) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-panel h2,
+html[data-style] .principles-panel p,
+html[data-style] .principles-control-label {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-panel p,
+html[data-style] .principles-control-label {
+  opacity: 0.86;
+}
+
+html[data-style] .principles-username-chip {
+  background: var(--sl-badge-bg, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-accent) !important;
+  color: var(--sl-badge-text, var(--sl-text)) !important;
+}
+
+html[data-style] .principles-segmented {
+  background: var(--sl-bg-soft, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .principles-segmented button {
+  color: var(--sl-text) !important;
+  opacity: 0.78;
+}
+
+html[data-style] .principles-segmented button small {
+  color: inherit !important;
+}
+
+html[data-style] .principles-segmented button.is-active {
+  opacity: 1;
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-style='01a'] .principles-segmented button.is-active,
+html[data-style='02c'] .principles-segmented button.is-active {
+  background: var(--sl-accent) !important;
+  color: var(--sl-bg) !important;
+}
+
+html[data-style-mode='light'] .principles-error {
+  background: #fee2e2 !important;
+  border-color: #b91c1c !important;
+}
+
+html[data-style-mode='light'] .principles-error strong,
+html[data-style-mode='light'] .principles-error p {
+  color: #7f1d1d !important;
+}
+
+html[data-style] .principles-focus-list li {
+  background: var(--sl-badge-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-badge-border, 1px solid var(--sl-border)) !important;
+  color: var(--sl-badge-text, var(--sl-text)) !important;
+}
+
+html[data-style] .principles-focus-list li svg {
+  color: inherit !important;
+}
+
+html[data-style] .principles-ready {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-ready p {
+  color: var(--sl-text) !important;
+}
+
+html[data-style-mode='light'] .principles-ready-dot {
+  background: #15803d !important;
+}
+
+html[data-style] .principles-progress,
+html[data-style] .principles-empty {
+  background: var(--sl-panel-2) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-progress-head span,
+html[data-style] .principles-progress-detail,
+html[data-style] .principles-empty strong {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .principles-progress-counts span {
+  background: var(--sl-panel) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .board-overlay-legend,
+html[data-style] .overlay-legend-item {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style-mode='light'] .overlay-legend-item.is-played::before {
+  background: rgba(15, 23, 42, 0.36) !important;
+  border-color: rgba(15, 23, 42, 0.55) !important;
+}
+
+/* 9. Floating Analysis Progress Overlay (full theme bridge) */
+html[data-style] .analysis-overlay-card {
+  background: var(--sl-panel) !important;
+  border: 1px solid var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .ao-player-name,
+html[data-style] .ao-title,
+html[data-style] .ao-tally-count,
+html[data-style] .ao-acc-num,
+html[data-style] .ao-highlight-move,
+html[data-style] .ao-sticker-chip,
+html[data-style] .ao-discovery-pill,
+html[data-style] .ao-coach-quote,
+html[data-style] .ao-cancel-btn,
+html[data-style] .ao-secondary-cta,
+html[data-style] .ao-icon-close {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .ao-vs,
+html[data-style] .ao-phase-line,
+html[data-style] .ao-progress-meta,
+html[data-style] .ao-sparkline-tag,
+html[data-style] .ao-tally-name,
+html[data-style] .ao-acc-side,
+html[data-style] .ao-highlights-label,
+html[data-style] .ao-highlight-role,
+html[data-style] .ao-error-copy {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .ao-depth-pill,
+html[data-style] .ao-percent-pill,
+html[data-style] .ao-ready-eyebrow,
+html[data-style] .ao-highlight-eval,
+html[data-style] .ao-coach-sig {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .ao-sparkline-box,
+html[data-style] .ao-progress-track,
+html[data-style] .ao-acc-bar {
+  background: var(--sl-bg-soft, var(--sl-panel-2)) !important;
+  border-color: var(--sl-border) !important;
+}
+
+html[data-style] .ao-tally-tile,
+html[data-style] .ao-acc-card,
+html[data-style] .ao-highlight-card,
+html[data-style] .ao-sticker-chip,
+html[data-style] .ao-discovery-pill,
+html[data-style] .ao-icon-close,
+html[data-style] .ao-cancel-btn,
+html[data-style] .ao-secondary-cta {
+  background: var(--sl-panel-2) !important;
+  border-color: var(--sl-border) !important;
+}
+
+html[data-style] .ao-primary-cta {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style='01a'] .ao-primary-cta,
+html[data-style='02c'] .ao-primary-cta {
+  background: var(--sl-accent) !important;
+  color: var(--sl-bg) !important;
+}
+
+/* 10. Board Scanner Bar & Editor (full theme bridge) */
+html[data-style] .scan-bar,
+html[data-style] .scan-editor,
+html[data-style] .scan-original-preview {
+  background: var(--sl-panel) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .scan-bar-status,
+html[data-style] .scan-editor-head h3 {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .scan-bar-meta,
+html[data-style] .scan-original-caption,
+html[data-style] .scan-editor-note {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .scan-bar-btn,
+html[data-style] .scan-picker-btn,
+html[data-style] .scan-castling-btn {
+  background: var(--sl-panel-2) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .scan-analyze-btn {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+/* 11. Review Options Sheet (`Slow` | `Normal` | `Fast`) */
+html[data-style] .rv-seg-group {
+  background: var(--sl-bg-soft, var(--sl-panel-2)) !important;
+  border: 1px solid var(--sl-border) !important;
+}
+
+html[data-style] .rv-seg-group button {
+  color: var(--sl-text) !important;
+  opacity: 0.78;
+}
+
+html[data-style] .rv-seg-group button.is-active {
+  opacity: 1;
+}
+
+/* 12. Theme Studio light-mode sync pill contrast */
+html[data-style-mode='light'] .ts-sync-pill {
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+  color: #065f46 !important;
+}
+
+/* 13. Compact Pill Typography (prevents Instrument Serif / Unbounded / Syne squishing) */
+html[data-style] .kh-gym-tabs button,
+html[data-style] .rv-seg-group button,
+html[data-style] .puzzle-mode-tabs button {
+  font-family: var(--sl-font-body, system-ui, sans-serif) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+}
+
+/* 14. Sidebar Wordmark & Collapse Button (no overlap on wide display fonts) */
+html[data-style] .app-sidebar-wordmark {
+  font-size: 15.5px !important;
+  letter-spacing: 0.03em !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html[data-style] .app-sidebar-collapse {
+  flex-shrink: 0 !important;
+}
+
+html[data-style] .app.view-review .app-sidebar {
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+}
+
+/* 15. Light-mode muted text bump for 01c/03a/03b/03c/04a/04b practice labels */
+html[data-style-mode='light'] .practice-chip-played,
+html[data-style-mode='light'] .scorecard-sym-mid-label,
+html[data-style-mode='light'] .scorecard-legend-note,
+html[data-style-mode='light'] .opening-line .muted {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style-mode='light'] .scorecard-phases-toggle {
+  color: var(--sl-text) !important;
+  border-color: var(--sl-border) !important;
+  background: var(--sl-panel-2) !important;
+}
+
+/* 16. Ensure disabled buttons stay readable enough on light themes */
+html[data-style-mode='light'] button:disabled {
+  opacity: 0.56 !important;
+}
