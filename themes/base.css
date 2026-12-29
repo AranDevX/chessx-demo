@@ -2787,11 +2787,42 @@ html[data-style] .google-auth-note {
 
 /* Mobile Slide-Out Menu Drawer theme bridge */
 html[data-style] .mobile-drawer {
-  background: var(--sl-sidenav-bg, var(--sl-panel, var(--sl-bg)));
-  border-color: var(--sl-border);
-  color: var(--sl-text);
-  backdrop-filter: var(--sl-backdrop, none);
-  -webkit-backdrop-filter: var(--sl-backdrop, none);
+  background: var(--sl-sidenav-bg, var(--sl-bg)) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style-mode='light'] .mobile-drawer {
+  background: var(--sl-sidenav-bg, var(--sl-bg, #F4EFE6)) !important;
+}
+
+html[data-style='06'] .mobile-drawer {
+  background: rgba(11, 16, 28, 0.94) !important;
+  backdrop-filter: blur(28px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+}
+
+/* Home Import Platform Tiles (Chess.com / Lichess.org / PGN) theme contrast */
+html[data-style] .kh-platform-tile {
+  background: var(--sl-panel-2, var(--sl-bg-soft)) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .kh-platform-tile.is-active {
+  background: var(--sl-panel, var(--sl-bg)) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-text) !important;
+}
+
+/* Profile Reveal sticky footer dock across all themes */
+html[data-style] .pr-sticky-footer {
+  background: var(--sl-sidenav-bg, var(--sl-bg)) !important;
+  border-top-color: var(--sl-border) !important;
+}
+
+html[data-style='06'] .pr-sticky-footer {
+  background: rgba(11, 16, 28, 0.92) !important;
 }
 
 html[data-style] .mobile-drawer-head,
