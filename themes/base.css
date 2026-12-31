@@ -3226,3 +3226,29 @@ html[data-style-mode='light'] .puzzle-result-strip span:not(.is-up):not(.is-down
   border-color: var(--sl-border) !important;
   color: var(--sl-text) !important;
 }
+
+/* Mobile Puzzles zero-scroll layout: flatten .pz-side-col across every theme
+   (higher specificity than per-theme selectors, including 06.css ::before). */
+@media (max-width: 899px) {
+  html[data-style] .pz-locked-workspace > .pz-side-col {
+    display: contents !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html[data-style] .pz-locked-workspace > .pz-side-col::before,
+  html[data-style] .pz-locked-workspace > .pz-side-col::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  html[data-style] .pz-locked-workspace .pz-side-footer {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
