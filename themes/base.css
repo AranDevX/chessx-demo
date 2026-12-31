@@ -2958,3 +2958,271 @@ html[data-style] .lang-sheet-pill.is-active {
   border-color: var(--sl-accent);
   color: var(--sl-text);
 }
+
+/* ==========================================================================
+   17. Unified Puzzles Workspace, Sculpted Action Dock & Theme-Native Buttons
+   Ensures EVERY button and card in Puzzles matches the active theme's exact
+   corners, borders, button physics, typography, and light/dark/glass surfaces.
+   ========================================================================== */
+
+html[data-style] .pz-side-col {
+  background: var(--sl-panel, var(--sl-bg)) !important;
+  border: 1px solid var(--sl-border) !important;
+  border-radius: var(--sl-panel-radius, var(--sl-card-radius, 16px)) !important;
+  box-shadow: var(--sl-card-shadow, none) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .pz-side-footer {
+  border-top-color: var(--sl-border) !important;
+}
+
+html[data-style] .puzzle-action-dock {
+  background: var(--sl-panel, var(--sl-bg)) !important;
+  border: var(--sl-card-border, 1px solid var(--sl-border)) !important;
+  border-color: var(--sl-border) !important;
+  border-radius: var(--sl-panel-radius, var(--sl-btn-radius, 14px)) !important;
+  box-shadow: var(--sl-card-shadow, 0 8px 22px rgba(0, 0, 0, 0.16)) !important;
+}
+
+html[data-style] .puzzle-action-dock.is-ready-next {
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style] .puzzle-tool-rail {
+  background: var(--sl-btn2-bg, var(--sl-panel-2)) !important;
+  border: var(--sl-btn2-border, 1px solid var(--sl-border)) !important;
+  border-radius: var(--sl-btn2-radius, var(--sl-btn-radius, 10px)) !important;
+}
+
+html[data-style] .puzzle-tool-btn {
+  color: var(--sl-btn2-text, var(--sl-text)) !important;
+  border-right-color: var(--sl-border) !important;
+  font-family: var(--sl-btn-font, var(--sl-font-body)) !important;
+}
+
+html[data-style] .puzzle-tool-btn:hover:not(:disabled) {
+  background: var(--sl-accent-soft, rgba(128, 128, 128, 0.12)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-tool-pip {
+  background: var(--sl-accent-soft) !important;
+  border-color: var(--sl-accent) !important;
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style-mode='light'] .puzzle-tool-pip {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-next-cta {
+  background: var(--sl-btn2-bg, var(--sl-panel-2)) !important;
+  color: var(--sl-btn2-text, var(--sl-text)) !important;
+  border: var(--sl-btn2-border, 1px solid var(--sl-border)) !important;
+  border-bottom: var(--sl-btn2-border-bottom, var(--sl-btn2-border, 1px solid var(--sl-border))) !important;
+  border-radius: var(--sl-btn-radius, 10px) !important;
+  font-family: var(--sl-btn-font, var(--sl-font-body)) !important;
+  font-weight: var(--sl-btn-weight, 700) !important;
+  letter-spacing: var(--sl-btn-tracking, 0.01em) !important;
+  text-transform: var(--sl-btn-transform, none) !important;
+  box-shadow: var(--sl-btn2-shadow, none) !important;
+}
+
+html[data-style] .puzzle-next-cta:hover:not(:disabled) {
+  background: var(--sl-btn2-hover-bg, var(--sl-accent-soft)) !important;
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style] .puzzle-next-cta.is-primary-ready {
+  background: var(--sl-btn-bg, var(--sl-accent)) !important;
+  color: var(--sl-btn-text, #fff) !important;
+  border: var(--sl-btn-border, 1px solid var(--sl-accent)) !important;
+  border-bottom: var(--sl-btn-border-bottom, var(--sl-btn-border, 1px solid var(--sl-accent))) !important;
+  box-shadow: var(--sl-btn-shadow, none) !important;
+}
+
+html[data-style] .puzzle-next-cta.is-primary-ready:hover:not(:disabled) {
+  background: var(--sl-btn-hover-bg, var(--sl-accent-strong, var(--sl-accent))) !important;
+  color: var(--sl-btn-hover-text, var(--sl-btn-text, #fff)) !important;
+  border-color: var(--sl-btn-hover-border, var(--sl-accent)) !important;
+}
+
+html[data-style] .puzzle-feedback {
+  background: var(--sl-panel-2, var(--sl-panel)) !important;
+  border: 1px solid var(--sl-border) !important;
+  border-radius: var(--sl-panel-radius, var(--sl-card-radius, 12px)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-feedback strong {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-feedback p {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .puzzle-feedback.is-good {
+  border-color: var(--good, #10b981) !important;
+}
+
+html[data-style] .puzzle-feedback.is-good strong {
+  color: var(--good, #10b981) !important;
+}
+
+html[data-style] .puzzle-feedback.is-bad {
+  border-color: var(--danger, #e05a47) !important;
+}
+
+html[data-style] .puzzle-feedback.is-bad strong {
+  color: var(--danger, #e05a47) !important;
+}
+
+html[data-style] .puzzle-feedback.is-hint {
+  border-color: var(--sl-accent) !important;
+}
+
+html[data-style] .puzzle-feedback.is-hint strong {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .puzzle-side-info,
+html[data-style] .puzzle-context-bar {
+  background: var(--sl-panel-2, var(--sl-panel)) !important;
+  border: 1px solid var(--sl-border) !important;
+  border-radius: var(--sl-panel-radius, var(--sl-card-radius, 12px)) !important;
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-side-info h3,
+html[data-style] .puzzle-context-bar > span {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-side-info p {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .puzzle-next-level span {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .puzzle-xp-bar {
+  background: var(--sl-progress-track, var(--sl-border)) !important;
+  border-radius: var(--sl-progress-radius, 999px) !important;
+}
+
+html[data-style] .puzzle-xp-bar i {
+  background: var(--sl-progress-fill, var(--sl-accent)) !important;
+}
+
+html[data-style] .puzzle-theme-card,
+html[data-style] .puzzle-drill-card {
+  background: var(--sl-panel-2, var(--sl-panel)) !important;
+  border: 1px solid var(--sl-border) !important;
+  border-radius: var(--sl-panel-radius, var(--sl-card-radius, 12px)) !important;
+  color: var(--sl-text) !important;
+  box-shadow: var(--sl-card-shadow, none) !important;
+}
+
+html[data-style] .puzzle-theme-card:hover,
+html[data-style] .puzzle-drill-card:hover {
+  border-color: var(--sl-accent) !important;
+  background: var(--sl-card-hover-bg, var(--sl-panel)) !important;
+}
+
+html[data-style] .puzzle-theme-card-top span,
+html[data-style] .puzzle-drill-card .puzzle-drill-start {
+  color: var(--sl-accent-bright, var(--sl-accent)) !important;
+}
+
+html[data-style] .puzzle-theme-card-desc,
+html[data-style] .puzzle-drill-card > span {
+  color: var(--sl-muted) !important;
+}
+
+html[data-style] .puzzle-theme-card-meta span {
+  background: var(--sl-panel) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+  border-radius: var(--sl-pill-radius, 999px) !important;
+}
+
+html[data-style] .puzzle-theme-tier h3 {
+  color: var(--sl-text) !important;
+}
+
+html[data-style] .puzzle-vital-chip {
+  background: var(--sl-panel-2) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+  border-radius: var(--sl-pill-radius, 999px) !important;
+}
+
+html[data-style] .puzzle-sync-pill,
+html[data-style] .puzzle-reauth-card {
+  background: var(--sl-panel-2, var(--sl-panel)) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+  border-radius: var(--sl-pill-radius, 12px) !important;
+}
+
+html[data-style] .puzzle-sync-pill.is-guest:hover {
+  border-color: var(--sl-accent) !important;
+  background: var(--sl-accent-soft) !important;
+}
+
+/* Glassmorphism (06) frosted condensation dock & cards in Puzzles */
+html[data-style='06'] .puzzle-action-dock,
+html[data-style='06'] .pz-side-col {
+  background: rgba(18, 24, 38, 0.42) !important;
+  backdrop-filter: blur(32px) saturate(165%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(165%) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 16px 36px rgba(0, 0, 0, 0.32) !important;
+}
+
+html[data-style='06'] .puzzle-tool-rail {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-style='06'] .puzzle-feedback,
+html[data-style='06'] .puzzle-side-info {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Light-mode legible contrast for puzzle feedback & status badges */
+html[data-style-mode='light'] .puzzle-feedback.is-good {
+  background: rgba(22, 163, 74, 0.1) !important;
+}
+
+html[data-style-mode='light'] .puzzle-feedback.is-good strong {
+  color: #15803d !important;
+}
+
+html[data-style-mode='light'] .puzzle-feedback.is-bad {
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+
+html[data-style-mode='light'] .puzzle-feedback.is-bad strong {
+  color: #b91c1c !important;
+}
+
+html[data-style-mode='light'] .puzzle-feedback.is-hint {
+  background: rgba(180, 83, 9, 0.09) !important;
+}
+
+html[data-style-mode='light'] .puzzle-feedback.is-hint strong {
+  color: #92400e !important;
+}
+
+html[data-style-mode='light'] .puzzle-result-strip span:not(.is-up):not(.is-down) {
+  background: var(--sl-panel) !important;
+  border-color: var(--sl-border) !important;
+  color: var(--sl-text) !important;
+}
