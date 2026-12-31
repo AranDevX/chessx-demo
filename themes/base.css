@@ -100,11 +100,13 @@ html[data-style] .cx-stat strong {
 }
 
 /* Wordmark override (removes hardcoded blue gradient text from default). */
-html[data-style] .topbar-wordmark {
+html[data-style] .topbar-wordmark,
+html[data-style] .app-sidebar-wordmark,
+html[data-style] .mobile-drawer .topbar-wordmark {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: var(--sl-wordmark-color, var(--text));
+  color: var(--sl-wordmark-color, var(--text)) !important;
 }
 
 html[data-style] .brand-wordmark-ux {
@@ -2473,6 +2475,7 @@ html[data-style] .puzzle-mode-tabs button {
 /* 14. Official Logo & Locked Syne Wordmark across ALL 15 themes (zero truncation) */
 html[data-style] .app-sidebar-wordmark,
 html[data-style] .topbar-wordmark,
+html[data-style] .mobile-drawer .topbar-wordmark,
 html[data-style] .side-nav-brand-title,
 html[data-style] .mobile-nav-brand strong,
 html[data-style] .atlas-footer-brand strong,
@@ -2481,6 +2484,7 @@ html[data-style='01b'] .topbar-wordmark,
 html[data-style='06'] .topbar-wordmark,
 html[data-script='arabic'] .app-sidebar-wordmark,
 html[data-script='arabic'] .topbar-wordmark,
+html[data-script='arabic'] .mobile-drawer .topbar-wordmark,
 html[data-script='arabic'] .side-nav-brand-title,
 html[data-script='arabic'] .mobile-nav-brand strong,
 html[data-script='arabic'] .atlas-footer-brand strong,
@@ -2498,6 +2502,7 @@ html[data-script='cyrillic'] .topbar-wordmark {
 
 html[data-style] .app-sidebar-wordmark,
 html[data-style] .topbar-wordmark,
+html[data-style] .mobile-drawer .topbar-wordmark,
 html[data-style] .side-nav-brand-title,
 html[data-style] .mobile-nav-brand strong {
   font-size: 15px !important;
