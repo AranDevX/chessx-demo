@@ -1236,16 +1236,47 @@ html[data-style] .coach-bubble-live .coach-bubble-card {
   overflow: hidden !important;
 }
 
-html[data-style] .coach-bubble-live .coach-verdict-text {
+html[data-style] .coach-bubble-wrap.coach-bubble-snug {
+  height: calc(var(--coach-mobile-height, 120px) + 12px) !important;
+  min-height: calc(var(--coach-mobile-height, 120px) + 12px) !important;
+  max-height: calc(var(--coach-mobile-height, 120px) + 12px) !important;
+}
+
+html[data-style] .coach-bubble-snug .coach-bubble-card {
+  box-sizing: border-box !important;
+  height: var(--coach-mobile-height, 120px) !important;
+  min-height: var(--coach-mobile-height, 120px) !important;
+  max-height: var(--coach-mobile-height, 120px) !important;
+  padding: 7px 10px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html[data-style] .coach-bubble-live .coach-bubble-body-row,
+html[data-style] .coach-bubble-snug .coach-bubble-body-row {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+}
+
+html[data-style] .coach-bubble-live .coach-verdict-text,
+html[data-style] .coach-bubble-snug .coach-verdict-text {
   font-size: 13.5px !important;
   line-height: 1.24 !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
-html[data-style] .coach-bubble-live .coach-bubble-body {
-  font-size: 12.8px !important;
-  line-height: 1.38 !important;
+html[data-style] .coach-bubble-live .coach-bubble-body,
+html[data-style] .coach-bubble-snug .coach-bubble-body {
+  font-size: 12.6px !important;
+  line-height: 1.36 !important;
 }
 
 html[data-style] .app.view-review .card,
