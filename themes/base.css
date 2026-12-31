@@ -3010,6 +3010,8 @@ html[data-style] .puzzle-tool-pip {
   background: var(--sl-accent-soft) !important;
   border-color: var(--sl-accent) !important;
   color: var(--sl-accent-bright, var(--sl-accent)) !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0 !important;
 }
 
 html[data-style-mode='light'] .puzzle-tool-pip {
