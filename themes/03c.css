@@ -78,6 +78,30 @@ html[data-style='03c'] {
   --sl-badge-border: 1px solid transparent;
   --sl-badge-text: #2b2118;
   --sl-wordmark-color: #2b2118;
+
+  /* Warm Parchment Semantic Tokens (Analysis Board & Scanner) */
+  --bg-canvas: #f2ece0;
+  --bg-surface: #faf7f0;
+  --bg-surface-elevated: #faf7f0;
+  --text-primary: #2a1f18;
+  --text-muted: #6b6255;
+  --border-subtle: rgba(107, 98, 85, 0.2);
+  --border-strong: rgba(166, 126, 50, 0.55);
+  --accent-primary: #2a1f18;
+  --accent-primary-ink: #faf7f0;
+  --accent-secondary: #a67e32;
+  --accent-positive: #21a172;
+  --board-light: #f0e8da;
+  --board-dark: #8e7458;
+  --scan-uncertain: #a67e32;
+  --scan-danger: #9e3828;
+  --ab-btn-primary-bg: #2a1f18;
+  --ab-btn-primary-text: #faf7f0;
+  --ab-btn-primary-border: #2a1f18;
+  --ab-btn-primary-lip: #16100c;
+  --ab-btn-secondary-bg: #faf7f0;
+  --ab-btn-secondary-text: #2a1f18;
+  --ab-btn-secondary-border: rgba(107, 98, 85, 0.28);
 }
 
 html[data-style='03c'] .dialog,

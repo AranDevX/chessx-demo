@@ -3254,3 +3254,68 @@ html[data-style-mode='light'] .puzzle-result-strip span:not(.is-up):not(.is-down
     padding-top: 0 !important;
   }
 }
+
+/* ==========================================================================
+   18. Semantic Theme Token Contract for Analysis Board & Screenshot Scanner
+   Maps every Style Lab theme (dark, light parchment, obsidian, glassmorphism)
+   onto the unified semantic CSS variables so zero hardcoded off-theme colors
+   ever appear on the Analysis Board.
+   ========================================================================== */
+
+html[data-style] {
+  --bg-canvas: var(--sl-bg, var(--bg));
+  --bg-surface: var(--sl-panel, var(--panel));
+  --bg-surface-elevated: var(--sl-panel-2, var(--sl-panel));
+  --text-primary: var(--sl-text, var(--text));
+  --text-muted: var(--sl-muted, var(--muted));
+  --border-subtle: var(--sl-border, var(--border));
+  --border-strong: var(--sl-accent, var(--accent));
+  --accent-primary: var(--sl-btn-bg, var(--sl-accent));
+  --accent-primary-ink: var(--sl-btn-text, #faf7f0);
+  --accent-secondary: var(--sl-accent-bright, var(--sl-accent));
+  --accent-positive: var(--good, #21a172);
+  --board-light: var(--square-light, #f0e8da);
+  --board-dark: var(--square-dark, #8e7458);
+  --scan-uncertain: var(--warn, var(--sl-accent));
+  --scan-danger: var(--danger, #e05a47);
+  --ab-btn-primary-bg: var(--sl-btn-bg, var(--sl-accent));
+  --ab-btn-primary-text: var(--sl-btn-text, #faf7f0);
+  --ab-btn-primary-border: var(--sl-accent, var(--sl-border));
+  --ab-btn-primary-lip: var(--sl-accent-strong, var(--sl-accent));
+  --ab-btn-secondary-bg: var(--sl-btn2-bg, var(--sl-panel-2));
+  --ab-btn-secondary-text: var(--sl-btn2-text, var(--sl-text));
+  --ab-btn-secondary-border: var(--sl-border);
+  --ab-radius-card: var(--sl-panel-radius, var(--sl-card-radius, 14px));
+  --ab-radius-btn: var(--sl-btn-radius, 10px);
+  --ab-radius-pill: var(--sl-pill-radius, 999px);
+  --ab-shadow-modal: var(--sl-card-shadow, 0 20px 44px rgba(0, 0, 0, 0.42));
+  --ab-shadow-card: var(--sl-card-shadow, none);
+  --ab-scrim: rgba(7, 10, 18, 0.56);
+  --ab-surface-blur: var(--sl-card-blur, blur(14px));
+  --ab-eval-white: #f7f4ec;
+  --ab-eval-white-ink: #1f1b16;
+  --ab-eval-black: #2b241d;
+  --ab-eval-black-ink: #f7f4ec;
+}
+
+html[data-style-mode='light'] {
+  --bg-surface-elevated: var(--sl-input-bg, var(--sl-panel));
+  --ab-scrim: rgba(42, 31, 24, 0.36);
+  --ab-shadow-modal: 0 20px 46px rgba(42, 31, 24, 0.22);
+  --ab-shadow-card: 0 4px 16px rgba(42, 31, 24, 0.06);
+  --ab-eval-white: #faf7f0;
+  --ab-eval-white-ink: #2a1f18;
+  --ab-eval-black: #2a1f18;
+  --ab-eval-black-ink: #faf7f0;
+}
+
+html[data-style='06'] {
+  --bg-surface: rgba(18, 24, 38, 0.42);
+  --bg-surface-elevated: rgba(24, 32, 48, 0.48);
+  --border-subtle: rgba(255, 255, 255, 0.18);
+  --ab-btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --ab-btn-secondary-border: rgba(255, 255, 255, 0.2);
+  --ab-scrim: rgba(8, 11, 18, 0.32);
+  --ab-surface-blur: blur(32px) saturate(165%) brightness(1.06);
+  --ab-shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 24px 56px rgba(0, 0, 0, 0.44);
+}
