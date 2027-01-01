@@ -1,0 +1,567 @@
+/* ==========================================================================
+   Chessux Global Craft Engine (Zero Initial JS Bundle Overhead)
+   Applies the active One-Tab Swap Studio selection globally across Chessux:
+   - 14 Fonts (default FNT-13: Archivo Black + Space Grotesk)
+   - 28 Button & Border Styles (default BTN-02: Liquid Refractive Lens)
+   - 18 Button Signatures & Physics (default SIG-16: Ballistic Pressure Snap)
+   - 16 Panel Frame Styles (default PNL-02: Frosted Condensation Glass)
+   - 10 Nav Icon Dock Shapes (default ICO-01: 3D Sculpted Figurines)
+   - 8 Concentric Spacing & Radii Systems (default SPC-05: Concentric Liquid Capsule)
+   ========================================================================== */
+
+@property --cx-beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cxCraftBeamSpin {
+  to {
+    --cx-beam-angle: 360deg;
+  }
+}
+
+/* ---------- 1. Global Typography Wiring (Preserves Localized Non-Latin Scripts & Syne Brand Logo) ---------- */
+
+:root[data-craft-font] {
+  --atlas-font-display: var(--cx-font-display, 'Archivo Black', 'Plus Jakarta Sans', system-ui, sans-serif);
+  --atlas-font-body: var(--cx-font-body, 'Space Grotesk', 'Inter', system-ui, sans-serif);
+  --atlas-font-mono: var(--cx-font-mono, 'Space Mono', 'JetBrains Mono', ui-monospace, monospace);
+  --sl-font-display: var(--cx-font-display, 'Archivo Black', 'Plus Jakarta Sans', system-ui, sans-serif);
+  --sl-font-body: var(--cx-font-body, 'Space Grotesk', 'Inter', system-ui, sans-serif);
+  --sl-font-mono: var(--cx-font-mono, 'Space Mono', 'JetBrains Mono', ui-monospace, monospace);
+}
+
+/* Preserve readable localized typefaces for non-Latin scripts */
+:root:is([lang="ar"], [lang="fa"], [lang="ku"], [lang="ur"], [lang="ps"], [lang="hi"], [lang="zh"], [lang="ja"], [lang="ru"])[data-craft-font] {
+  --atlas-font-display: var(--lang-font-display, var(--cx-font-display));
+  --atlas-font-body: var(--lang-font-body, var(--cx-font-body));
+  --sl-font-display: var(--lang-font-display, var(--cx-font-display));
+  --sl-font-body: var(--lang-font-body, var(--cx-font-body));
+}
+
+:root[data-craft-font] body {
+  font-family: var(--atlas-font-body);
+}
+
+/* Subtle ambient glow on default Atlas canvas so Frosted Condensation Glass cards visibly refract light */
+:root:not([data-style])[data-craft-panel="pnl-condensation-glass"] .app {
+  background-image:
+    radial-gradient(620px 380px at 14% 10%, rgba(212, 164, 66, 0.13), transparent 64%),
+    radial-gradient(560px 380px at 88% 78%, rgba(16, 185, 129, 0.11), transparent 66%),
+    radial-gradient(480px 320px at 52% 42%, rgba(59, 130, 246, 0.08), transparent 70%);
+}
+
+/* ---------- 2. Global Panel Frame Architectures (PNL-01 .. PNL-16) ---------- */
+
+:is(
+  .ta-card,
+  .ta-coach-strip,
+  .cc-card,
+  .cc-hero,
+  .cc-coach-card,
+  .cc-mission-card,
+  .ca-card,
+  .gh-card,
+  .th-card,
+  .fp-card,
+  .tp-card,
+  .ab-eval-card,
+  .gym-stage-card,
+  .ps-card,
+  .kh-card,
+  .cx-live-panel
+) {
+  border-radius: var(--cx-radius, 24px);
+  border-width: var(--cx-border-w, 1px);
+  transition: border-color 180ms ease, box-shadow 200ms ease, background 200ms ease, border-radius 180ms ease;
+}
+
+/* Keep the locked-height coach strip compact so boards NEVER shift vertically */
+.ta-coach-strip {
+  border-radius: min(var(--cx-radius, 24px), 18px) !important;
+}
+
+/* PNL-01: Specular Hairline Slab */
+:root[data-craft-panel="pnl-obsidian-specular"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  background: linear-gradient(180deg, var(--bg-surface-elevated), var(--bg-surface));
+  border: var(--cx-border-w, 1px) solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* PNL-02: Frosted Condensation Glass (Flagship Default) */
+:root[data-craft-panel="pnl-condensation-glass"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  background: color-mix(in srgb, var(--bg-surface-elevated) 62%, transparent);
+  backdrop-filter: blur(28px) saturate(170%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(170%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 38px -18px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-style-mode="light"][data-craft-panel="pnl-condensation-glass"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  background: color-mix(in srgb, var(--bg-surface-elevated) 76%, transparent);
+  border-color: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 32px -18px rgba(32, 24, 16, 0.24);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-craft-panel="pnl-condensation-glass"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+    background: color-mix(in srgb, var(--bg-surface-elevated) 92%, transparent);
+  }
+}
+
+/* PNL-03: Double-Rule Codex Frame */
+:root[data-craft-panel="pnl-double-manuscript"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: min(var(--cx-radius, 12px), 10px);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 4px var(--bg-surface), inset 0 0 0 5px var(--border-subtle);
+}
+
+/* PNL-04: Architectural Corner Crosshairs */
+:root[data-craft-panel="pnl-blueprint-ticks"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: 0;
+  border: 1px solid var(--border-subtle);
+  background-image:
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary));
+  background-repeat: no-repeat;
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+  background-size: 12px 1.5px, 1.5px 12px, 12px 1.5px, 1.5px 12px, 12px 1.5px, 1.5px 12px, 12px 1.5px, 1.5px 12px;
+}
+
+/* PNL-05: Dieter Rams Recessed Chassis */
+:root[data-craft-panel="pnl-rams-instrument"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: min(var(--cx-radius, 12px), 12px);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 0 0 3px var(--bg-canvas);
+}
+
+/* PNL-06: Hard-Offset Zine Frame */
+:root[data-craft-panel="pnl-brutal-zine"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: min(var(--cx-radius, 6px), 6px);
+  border: 2px solid var(--text-primary);
+  box-shadow: 4px 4px 0 var(--text-primary);
+}
+
+/* PNL-07: Chamfered Tactical Command Deck */
+:root[data-craft-panel="pnl-chamfer-command"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: 0;
+  border: none;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  box-shadow: inset 0 3px 0 var(--accent-primary), inset 0 0 0 1px var(--border-strong);
+}
+
+/* PNL-08: Kintsugi Gold-Accent Plinth */
+:root[data-craft-panel="pnl-kintsugi-stone"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border: 1px solid var(--border-subtle);
+  border-left: 3.5px solid var(--accent-primary);
+  background: linear-gradient(95deg, color-mix(in srgb, var(--accent-primary) 10%, transparent) 0%, var(--bg-surface-elevated) 22%);
+}
+
+/* PNL-09: Soft Claymorphic Cushion */
+:root[data-craft-panel="pnl-clay-cushion"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: max(var(--cx-radius, 22px), 20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 5px 12px rgba(255, 255, 255, 0.16), inset 0 -6px 14px rgba(0, 0, 0, 0.24), 0 16px 32px -16px rgba(0, 0, 0, 0.48);
+}
+
+/* PNL-10: Swiss Editorial Hairlines */
+:root[data-craft-panel="pnl-swiss-ledger"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: 0;
+  border: none;
+  border-top: 2px solid var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+/* PNL-11: Layered Deck Echo */
+:root[data-craft-panel="pnl-stacked-deck"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 5px 0 -1px var(--bg-canvas), 0 5px 0 0.5px var(--border-strong);
+}
+
+/* PNL-12: Saddle-Stitched Scorebook */
+:root[data-craft-panel="pnl-stitched-leather"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border: 1px solid var(--border-strong);
+  outline: 1px dashed var(--border-strong);
+  outline-offset: -5px;
+}
+
+/* PNL-13: Subtle Accent Rim Glow */
+:root[data-craft-panel="pnl-conic-aurora"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg-surface-elevated), var(--bg-surface-elevated)) padding-box,
+    linear-gradient(135deg, var(--accent-primary) 0%, var(--border-subtle) 42%, var(--accent-positive) 100%) border-box;
+}
+
+/* PNL-14: Debossed Gallery Mat */
+:root[data-craft-panel="pnl-embossed-porcelain"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 5px var(--bg-surface), inset 0 0 0 6px var(--border-subtle);
+}
+
+/* PNL-15: Art Deco Brass Header */
+:root[data-craft-panel="pnl-art-deco-arch"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: min(var(--cx-radius, 6px), 6px);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-primary);
+}
+
+/* PNL-16: Precision Reticle Frame */
+:root[data-craft-panel="pnl-crt-brackets"] :is(.ta-card, .ta-coach-strip, .cc-card, .cc-coach-card, .ca-card, .gh-card, .th-card, .fp-card, .tp-card, .ab-eval-card, .gym-stage-card, .ps-card, .cx-live-panel) {
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background-image: radial-gradient(color-mix(in srgb, var(--accent-primary) 18%, transparent) 0.8px, transparent 0.8px);
+  background-size: 12px 12px;
+}
+
+/* ---------- 3. Global Button & Border Craft Styles (BTN-01 .. BTN-28) ---------- */
+
+:root[data-craft-btn] :is(
+  .ta-dock-btn,
+  .ta-btn-primary,
+  .ta-btn-secondary,
+  .atlas-cta-gold,
+  .atlas-cta-outline,
+  .ab-primary-btn,
+  .ab-secondary-btn,
+  .cc-primary-btn,
+  .cc-quick-btn,
+  .ps-primary-btn,
+  .cx-btn
+) {
+  border-radius: var(--cx-btn-radius, 17px);
+  font-family: var(--atlas-font-body);
+  text-transform: var(--cx-btn-case, none);
+  letter-spacing: var(--cx-btn-tracking, 0.01em);
+  --mx: 50%;
+  --my: 50%;
+}
+
+/* BTN-01: Linear Specular Rim */
+:root[data-craft-btn="btn-specular-bevel"] :is(.ta-dock-btn, .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cc-quick-btn, .cx-btn:not(.is-primary)) {
+  border: var(--cx-border-w, 1px) solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 6px -2px rgba(0, 0, 0, 0.42);
+}
+
+/* BTN-02: Liquid Refractive Lens (Flagship Default) */
+:root[data-craft-btn="btn-liquid-glass"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cc-quick-btn, .cx-btn:not(.is-primary)) {
+  border-radius: max(var(--cx-btn-radius, 17px), 16px);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--bg-surface-elevated) 72%, rgba(255, 255, 255, 0.16)), color-mix(in srgb, var(--bg-surface) 58%, transparent));
+  backdrop-filter: blur(22px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.22),
+    0 8px 22px -10px rgba(0, 0, 0, 0.46);
+}
+
+:root[data-style-mode="light"][data-craft-btn="btn-liquid-glass"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cc-quick-btn, .cx-btn:not(.is-primary)) {
+  border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.08),
+    0 8px 20px -12px rgba(32, 24, 16, 0.24);
+}
+
+:root[data-craft-btn="btn-liquid-glass"] :is(.ta-dock-btn.is-primary, .ta-btn-primary, .atlas-cta-gold, .ab-primary-btn, .cc-primary-btn, .ps-primary-btn, .cx-btn.is-primary) {
+  border-radius: max(var(--cx-btn-radius, 17px), 16px);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 92%, #ffffff 8%), color-mix(in srgb, var(--accent-primary) 78%, transparent));
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  color: var(--accent-primary-ink, #0A0E17);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.52),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.22),
+    0 12px 26px -10px color-mix(in srgb, var(--accent-primary) 65%, transparent);
+}
+
+/* BTN-03: Raycast Pointer Spotlight */
+:root[data-craft-btn="btn-cursor-spotlight"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn) {
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(110px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent-primary) 26%, transparent), transparent 68%);
+}
+
+/* BTN-04: Iridescent Opal Foil */
+:root[data-craft-btn="btn-prismatic-foil"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)) {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg-surface-elevated), var(--bg-surface)) padding-box,
+    linear-gradient(125deg, #F3D58D 0%, #5EEAD4 34%, #93C5FD 68%, #F3D58D 100%) border-box;
+}
+
+/* BTN-05: 3D Extruded Keycap */
+:root[data-craft-btn="btn-extruded-keycap"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn) {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 0 color-mix(in srgb, var(--border-strong) 72%, #000 28%);
+}
+:root[data-craft-btn="btn-extruded-keycap"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn):active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 0 color-mix(in srgb, var(--border-strong) 72%, #000 28%);
+}
+
+/* BTN-06: Dieter Rams Hardware Switch */
+:root[data-craft-btn="btn-braun-hardware"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn) {
+  border-radius: min(var(--cx-btn-radius, 8px), 8px);
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 3px var(--border-subtle), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* BTN-07: Inflated Clay Cushion */
+:root[data-craft-btn="btn-clay-pillow"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn) {
+  border-radius: max(var(--cx-btn-radius, 18px), 16px);
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.24), inset 0 -4px 8px rgba(0, 0, 0, 0.24), 0 10px 20px -10px rgba(0, 0, 0, 0.42);
+}
+
+/* BTN-08: Milled Brass Instrument */
+:root[data-craft-btn="btn-milled-brass"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn) {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 2.5px rgba(0, 0, 0, 0.2), inset 0 0 0 3.5px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+/* BTN-09: Houdini Conic Orbiting Beam */
+:root[data-craft-btn="btn-conic-beam"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)) {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg-surface-elevated), var(--bg-surface)) padding-box,
+    conic-gradient(from var(--cx-beam-angle), var(--border-subtle) 0deg, var(--border-subtle) 250deg, var(--accent-primary) 325deg, var(--accent-positive) 350deg, var(--border-subtle) 360deg) border-box;
+  animation: cxCraftBeamSpin 3.6s linear infinite;
+}
+
+/* BTN-10..BTN-28 compact authentic global mappings */
+:root[data-craft-btn="btn-sheen-sweep"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border: 1px solid var(--border-strong);
+  background-image: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+}
+
+:root[data-craft-btn="btn-ink-flood"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)) {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+}
+:root[data-craft-btn="btn-ink-flood"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)):hover {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink, #0A0E17);
+  border-color: var(--accent-primary);
+}
+
+:root[data-craft-btn="btn-perimeter-trace"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: inset 2px 2px 0 -1px var(--accent-primary), inset -2px -2px 0 -1px var(--accent-primary);
+}
+
+:root[data-craft-btn="btn-double-filigree"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: min(var(--cx-btn-radius, 6px), 6px);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 3px var(--bg-surface), inset 0 0 0 4px var(--border-strong);
+}
+
+:root[data-craft-btn="btn-art-deco-step"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 0;
+  border: 1.5px solid var(--border-strong);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 3px 6px, 3px 3px, 6px 3px);
+}
+
+:root[data-craft-btn="btn-kintsugi-seam"] :is(.ta-dock-btn, .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)) {
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+}
+
+:root[data-craft-btn="btn-wax-plaque"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.24);
+}
+
+:root[data-craft-btn="btn-swiss-hairline"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cx-btn) {
+  border-radius: 0;
+  border: 1px solid var(--text-primary);
+}
+
+:root[data-craft-btn="btn-folio-underline"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)) {
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid var(--border-strong);
+}
+
+:root[data-craft-btn="btn-stitched-folio"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border: 1px solid var(--border-strong);
+  outline: 1px dashed var(--border-strong);
+  outline-offset: -4px;
+}
+
+:root[data-craft-btn="btn-ticket-stub"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 5px;
+  -webkit-mask: radial-gradient(circle 5.5px at 0 50%, transparent 98%, #000 100%) top left / 51% 100% no-repeat, radial-gradient(circle 5.5px at 100% 50%, transparent 98%, #000 100%) top right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 5.5px at 0 50%, transparent 98%, #000 100%) top left / 51% 100% no-repeat, radial-gradient(circle 5.5px at 100% 50%, transparent 98%, #000 100%) top right / 51% 100% no-repeat;
+}
+
+:root[data-craft-btn="btn-chamfer-45"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+:root[data-craft-btn="btn-corner-brackets"] :is(.ta-dock-btn:not(.is-primary), .ta-btn-secondary, .atlas-cta-outline, .ab-secondary-btn, .cx-btn:not(.is-primary)) {
+  border-radius: 2px;
+  border: none;
+  background-image:
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary)),
+    linear-gradient(var(--accent-primary), var(--accent-primary));
+  background-repeat: no-repeat;
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+  background-size: 9px 2px, 2px 9px, 9px 2px, 2px 9px, 9px 2px, 2px 9px, 9px 2px, 2px 9px;
+}
+
+:root[data-craft-btn="btn-split-capsule"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 3px var(--bg-surface), inset 0 0 0 4px var(--border-subtle);
+}
+
+:root[data-craft-btn="btn-notched-tab"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 4px 14px 4px 4px;
+  border-top: 3px solid var(--accent-primary);
+}
+
+:root[data-craft-btn="btn-brutal-offset"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 6px;
+  border: 2px solid var(--text-primary);
+  box-shadow: 3px 3px 0 var(--text-primary);
+}
+
+:root[data-craft-btn="btn-riso-halftone"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 6px;
+  border: 2px solid var(--text-primary);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent-primary) 55%, transparent);
+}
+
+:root[data-craft-btn="btn-double-stack"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 3px 3px 0 -1px var(--bg-canvas), 3px 3px 0 0.5px var(--accent-primary);
+}
+
+:root[data-craft-btn="btn-ballistic-pill"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .ab-primary-btn, .cx-btn) {
+  border-radius: 999px;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease;
+}
+
+/* ---------- 4. Global Button Signature Physics (SIG-00 .. SIG-17) ---------- */
+
+/* SIG-16: Ballistic Pressure Snap (Flagship Default — coiled rise -> explosive slam) */
+:root[data-craft-sig="sig-ballistic-arc"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cc-primary-btn, .ps-primary-btn, .cx-btn) {
+  transition:
+    transform 680ms cubic-bezier(0.12, 0.72, 0.28, 1),
+    box-shadow 520ms cubic-bezier(0.12, 0.72, 0.28, 1),
+    border-color 240ms ease;
+}
+
+:root[data-craft-sig="sig-ballistic-arc"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cc-primary-btn, .ps-primary-btn, .cx-btn):hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+}
+
+:root[data-craft-sig="sig-ballistic-arc"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cc-primary-btn, .ps-primary-btn, .cx-btn):active:not(:disabled) {
+  transform: translateY(2px) scale(0.95);
+  transition-duration: 70ms;
+  transition-timing-function: cubic-bezier(0.9, 0, 1, 0.6);
+}
+
+/* SIG-15: Magnetic Cursor Gravity */
+:root[data-craft-sig="sig-magnetic-pull"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .atlas-cta-gold, .atlas-cta-outline, .ab-primary-btn, .ab-secondary-btn, .cc-primary-btn, .cx-btn) {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+/* SIG-11: Targeting Bracket Lock */
+:root[data-craft-sig="sig-bracket-lock"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .cx-btn)::before {
+  content: '[';
+  opacity: 0.55;
+  margin-right: 2px;
+  font-family: var(--atlas-font-mono);
+}
+:root[data-craft-sig="sig-bracket-lock"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .cx-btn)::after {
+  content: ']';
+  opacity: 0.55;
+  margin-left: 2px;
+  font-family: var(--atlas-font-mono);
+}
+
+/* SIG-04: Art Deco Diamonds */
+:root[data-craft-sig="sig-heraldic-diamond"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .cx-btn)::before,
+:root[data-craft-sig="sig-heraldic-diamond"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .cx-btn)::after {
+  content: '❖';
+  font-size: 9px;
+  opacity: 0.72;
+}
+
+/* SIG-07: Live Telemetry Beacon */
+:root[data-craft-sig="sig-orbital-pulse"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .cx-btn)::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* SIG-13: Four-Corner Brass Rivets (via subtle radial corner dots) */
+:root[data-craft-sig="sig-brass-rivets"] :is(.ta-dock-btn, .ta-btn-primary, .ta-btn-secondary, .cx-btn) {
+  background-image:
+    radial-gradient(circle 1.5px at 6px 6px, currentColor 95%, transparent 100%),
+    radial-gradient(circle 1.5px at calc(100% - 6px) 6px, currentColor 95%, transparent 100%),
+    radial-gradient(circle 1.5px at 6px calc(100% - 6px), currentColor 95%, transparent 100%),
+    radial-gradient(circle 1.5px at calc(100% - 6px) calc(100% - 6px), currentColor 95%, transparent 100%);
+}
+
+/* ---------- 5. Global Mobile Nav Dock Shape Sync (ICO-01 .. ICO-10) ---------- */
+
+:root[data-craft-icons="ico-glass-jewels"] .mobile-bottom-nav {
+  border-radius: 999px;
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+}
+
+:root[data-craft-icons="ico-brutal-stickers"] .mobile-bottom-nav {
+  border-radius: 6px !important;
+  border: 2px solid var(--text-primary) !important;
+  box-shadow: 4px 4px 0 var(--text-primary) !important;
+}
+
+:root[data-craft-icons="ico-pixel-arcade"] .mobile-bottom-nav,
+:root[data-craft-icons="ico-swiss-cad"] .mobile-bottom-nav {
+  border-radius: 0 !important;
+}
+
+:root[data-craft-icons="ico-clay-bubbles"] .mobile-bottom-nav {
+  border-radius: 26px !important;
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.16), inset 0 -4px 8px rgba(0, 0, 0, 0.22), 0 14px 28px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-craft-btn="btn-conic-beam"] * {
+    animation: none !important;
+  }
+  :root[data-craft-sig] * {
+    transition-duration: 0.01ms !important;
+  }
+}
