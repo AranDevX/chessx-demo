@@ -135,7 +135,7 @@ html[data-style] .app.theme-felt .side-nav {
   -webkit-backdrop-filter: var(--sl-nav-blur, none);
 }
 
-html[data-style] .mobile-bottom-nav {
+html[data-style] .mobile-bottom-nav:not(.is-arch-bento) {
   background: var(--sl-nav-bg, var(--panel));
   border-top: var(--sl-nav-border, 1px solid var(--border));
   backdrop-filter: var(--sl-nav-blur, none);
@@ -1900,28 +1900,53 @@ html[data-style] .scorecard-avatar.is-black {
   border-color: rgba(255, 255, 255, 0.26) !important;
 }
 
-/* 2. Mobile Bottom Nav (fixes dark slab + dark ink on all 6 light themes) */
-html[data-style] .mobile-bottom-nav {
+/* 2. Mobile Bottom Nav (fixes dark slab + dark ink on all 6 light themes while preserving 6 morphing docks) */
+html[data-style] .mobile-bottom-nav:not(.is-arch-bento):not(.is-arch-imperial):not(.is-arch-salon):not(.is-arch-prism):not(.is-arch-solaris) {
   background: var(--sl-nav-bg, var(--sl-panel)) !important;
   border-top: var(--sl-nav-border, 1px solid var(--sl-border)) !important;
   backdrop-filter: var(--sl-nav-blur, blur(16px)) !important;
   -webkit-backdrop-filter: var(--sl-nav-blur, blur(16px)) !important;
 }
 
-html[data-style] .mobile-bottom-nav a {
+html[data-style] .mobile-bottom-nav.is-arch-bento {
+  background: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html[data-style] .mobile-bottom-nav.is-arch-bento .bento-nav-fab {
+  opacity: 1 !important;
+  border-radius: 999px !important;
+  background: var(--accent-primary) !important;
+  color: var(--accent-primary-ink, #0A0E17) !important;
+  border: 1.5px solid color-mix(in srgb, var(--accent-primary) 75%, #fff 20%) !important;
+  border-bottom: 4px solid color-mix(in srgb, var(--accent-primary) 65%, #000 35%) !important;
+}
+
+html[data-style] .mobile-bottom-nav a:not(.bento-nav-fab) {
   color: var(--sl-text) !important;
   opacity: 0.72;
 }
 
-html[data-style] .mobile-bottom-nav a svg {
+html[data-style] .mobile-bottom-nav a:not(.bento-nav-fab) svg {
   color: inherit !important;
 }
 
-html[data-style] .mobile-bottom-nav a.is-active {
+html[data-style] .mobile-bottom-nav:not(.is-arch-atelier) a.is-active:not(.bento-nav-fab):not(.is-commander-orb-tab) {
   opacity: 1;
   color: var(--sl-nav-active-color, var(--sl-accent-bright, var(--sl-accent))) !important;
   background: var(--sl-nav-active-bg, var(--sl-accent-soft)) !important;
   border: 1px solid var(--sl-nav-active-border, var(--sl-accent)) !important;
+}
+
+html[data-style] .mobile-bottom-nav.is-arch-atelier a.is-active,
+html[data-style] .mobile-bottom-nav a.is-commander-orb-tab.is-active {
+  opacity: 1;
+  color: var(--sl-nav-active-color, var(--sl-accent-bright, var(--sl-accent))) !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 html[data-style-mode='light'] .ao-discovery-pill.is-brilliant {
